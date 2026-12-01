@@ -534,3 +534,68 @@ main button.muse-mood[aria-pressed="true"] { border-color: var(--ink); backgroun
   .muse-home-art img { aspect-ratio: 1.6; }
   .muse-home-paths { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Carry the homepage's Renaissance palette and paper-like surfaces through every flow. */
+.muse-world {
+  --ink: #293f35;
+  --plum: #70566d;
+  --gold: #ac8450;
+  --muted: #59645c;
+  --line: #ded8cb;
+  --surface: #fffefa;
+  background:
+    radial-gradient(ellipse at 5% 12%, #dce2cd80, transparent 42%),
+    radial-gradient(ellipse at 95% 65%, #e8d5ad60, transparent 38%),
+    var(--paper);
+}
+.muse-site-header { background: #f8f5edeb; border-bottom: 1px solid #ded8cb; }
+.muse-site-header .atelier-brand svg { background: #536e61; border-color: #b49a68; }
+.muse-site-header .atelier-header .muse-nav-begin,
+.atelier-button, main button.atelier-button, .muse-home-sample a {
+  background: #293f35;
+  border-color: #293f35;
+  color: #fffdf8;
+}
+.atelier-header .muse-nav-account { background: #e8eee1; color: #536e61; }
+main.atelier-page {
+  color: #293f35 !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, #dce2cd80, transparent 48%),
+    radial-gradient(ellipse at 0% 70%, #efe1c945, transparent 55%),
+    #f3f0e8 !important;
+}
+main.atelier-page .atelier-title,
+main.atelier-page h1,
+main.atelier-page h2,
+main.atelier-page h3 { color: #293f35; }
+main.atelier-page .atelier-eyebrow,
+main.atelier-page legend { color: #70566d; }
+main.atelier-page .atelier-card,
+main.atelier-page .muse-collection-card,
+main.atelier-page .story-reel-panel,
+main.atelier-page .share-studio {
+  border-color: #d5c9ad;
+  background: radial-gradient(ellipse at 100% 0%, #fff9e8a8, transparent 56%), linear-gradient(145deg, #fffdf8, #f4eddd);
+  box-shadow: 0 12px 34px #293d350a, inset 0 1px #fff;
+}
+main.atelier-page :is(section, article, aside)[style*="border"] {
+  border-color: #d5c9ad !important;
+  border-radius: 18px !important;
+  background: radial-gradient(ellipse at 100% 0%, #fff9e8a8, transparent 56%), linear-gradient(145deg, #fffdf8, #f4eddd) !important;
+  box-shadow: 0 10px 30px #293d350d, inset 0 1px #fff;
+}
+main.atelier-page input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+main.atelier-page select,
+main.atelier-page textarea {
+  border-color: #b8b2a5;
+  border-radius: 10px;
+  background: #fffefa;
+  color: #293f35;
+}
+main.atelier-page button:not(.muse-nav-toggle):not(.atelier-button):not(.atelier-secondary) {
+  border-color: #c9bea9;
+  border-radius: 10px;
+}
+.muse-home-choice, .muse-home-choice--shared { border-color: #ded8cb; background: #fffdf5; }
+.muse-home-choice--shared { background: #e4e8db80; border-color: #c9d0bc; }
+.muse-home-return { background: linear-gradient(145deg, #f8fbf3, #e5ecdd); }
