@@ -31,7 +31,7 @@ const globalCss = fs.readFileSync(path.join(root, 'src/styles/globals.css'), 'ut
 const render = element => renderToStaticMarkup(element)
 const fullPageArtwork = globalCss.match(/\.muse-world::after\s*\{([^}]+)\}/)?.[1] || ''
 assert.match(fullPageArtwork, /position:\s*fixed/, 'The landscape spans the viewport behind every route')
-assert.match(fullPageArtwork, /background-size:\s*cover/, 'The landscape fills the viewport')
+assert.match(fullPageArtwork, /background-size:[^;]*cover/, 'The landscape fills the viewport')
 assert.match(fullPageArtwork, /url\(['"]\/illustrations\/v0-renaissance-landscape\.webp['"]\)/, 'The shared Renaissance landscape is the page backdrop')
 const expected = ['Myself', 'My Story', 'Shared Story', 'Archive', 'Pricing']
 for (const [pathname, selected] of [
@@ -41,11 +41,14 @@ for (const [pathname, selected] of [
 ]) {
   const html = render(React.createElement(Navigation, { pathname }))
   const nav = html.match(/<nav[^>]*>(.*?)<\/nav>/)[1]
+  const links = [...nav.matchAll(/<a[^>]*>(.*?)<\/a>/g)]
+  const labelText = markup => markup.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '').trim()
   assert.match(html, /aria-expanded="false"/, 'The mobile disclosure starts closed')
   assert.match(html, /aria-controls="muse-primary-navigation"/)
   assert.match(html, /<nav id="muse-primary-navigation"[^>]*data-open="false"/, 'One navigation is shared by desktop and mobile')
-  assert.deepEqual([...nav.matchAll(/<a[^>]*>(.*?)<\/a>/g)].map(match => match[1]), expected)
-  const active = [...nav.matchAll(/<a[^>]*aria-current="page"[^>]*>(.*?)<\/a>/g)].map(match => match[1])
+  assert.deepEqual(links.map(match => labelText(match[1])), expected)
+  assert.equal((nav.match(/class="muse-nav-icon/g) || []).length, expected.length, 'Each navigation destination has a matching icon')
+  const active = [...nav.matchAll(/<a[^>]*aria-current="page"[^>]*>(.*?)<\/a>/g)].map(match => labelText(match[1]))
   assert.deepEqual(active, selected ? [selected] : [], pathname)
   assert.match(html, /href="\/account"[^>]*aria-label="Settings"/, 'The account icon links to settings')
   if (pathname === '/account') assert.match(html, /href="\/account"[^>]*aria-current="page"/)

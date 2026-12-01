@@ -794,3 +794,177 @@ main.atelier-page.atelier-home {
   .muse-home-sample a { min-height: 40px; padding-block: 0.45rem; }
   .muse-home-paths { margin-block: 0.8rem 1rem; }
 }
+
+.muse-site-header .atelier-header nav { gap: 0.2rem; }
+.muse-site-header .atelier-header nav a.muse-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.muse-site-header .atelier-header nav a.muse-nav-link:hover,
+.muse-site-header .atelier-header nav a.muse-nav-link[aria-current="page"] {
+  color: #293f35;
+  border-color: rgba(172, 132, 80, 0.48);
+  background: linear-gradient(145deg, rgba(255, 252, 243, 0.92), rgba(239, 229, 207, 0.88));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.82);
+}
+.muse-nav-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: #245d49;
+  background: linear-gradient(145deg, #fff1bd, #a9cf9f);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.68), 0 2px 6px rgba(41, 63, 53, 0.12);
+}
+.muse-nav-icon svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.muse-nav-icon--my-story { color: #245a70; background: linear-gradient(145deg, #e9f1ca, #95c7d0); }
+.muse-nav-icon--shared { color: #88445d; background: linear-gradient(145deg, #ffe7ae, #e9937e); }
+.muse-nav-icon--archive { color: #4d5c80; background: linear-gradient(145deg, #eff0d9, #bdc9de); }
+.muse-nav-icon--plans { color: #805c27; background: linear-gradient(145deg, #fff0b8, #e8c779); }
+.muse-story-path {
+  padding: 1.5rem;
+  border: 1px solid rgba(172, 132, 80, 0.62);
+  border-radius: 18px;
+  background: radial-gradient(circle at 100% 0%, rgba(232, 202, 141, 0.2), transparent 42%), linear-gradient(145deg, rgba(255, 252, 243, 0.97), rgba(246, 239, 222, 0.92));
+  box-shadow: 0 14px 32px rgba(23, 37, 29, 0.16), inset 0 1px #fff;
+}
+.muse-story-path--shared { background: radial-gradient(circle at 100% 0%, rgba(226, 157, 137, 0.2), transparent 45%), linear-gradient(145deg, rgba(255, 251, 242, 0.97), rgba(242, 232, 219, 0.93)); }
+.muse-story-path__mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: #245a70;
+  background: linear-gradient(145deg, #e9f1ca, #95c7d0);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.75), 0 5px 13px rgba(41, 63, 53, 0.16);
+}
+.muse-story-path__mark svg { width: 30px; height: 30px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.muse-story-path--shared .muse-story-path__mark { color: #88445d; background: linear-gradient(145deg, #ffe7ae, #e9937e); }
+.muse-romance-panel {
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(172, 132, 80, 0.55);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255, 252, 243, 0.96), rgba(244, 236, 219, 0.88));
+  box-shadow: 0 8px 22px rgba(23, 37, 29, 0.09), inset 0 1px #fff;
+}
+.muse-romance-panel > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 44px;
+  color: #293f35;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.muse-romance-panel > summary::-webkit-details-marker { display: none; }
+.muse-romance-panel > summary::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(172, 132, 80, 0.55);
+  border-radius: 50%;
+  color: #805c27;
+  background: rgba(255, 247, 225, 0.82);
+  font-family: var(--sans);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.muse-romance-panel[open] > summary { padding-bottom: 0.6rem; border-bottom: 1px solid rgba(172, 132, 80, 0.28); }
+.muse-romance-panel[open] > summary::after { content: "−"; }
+.muse-romance-options { min-width: 0; margin: 0.75rem 0 0; padding: 0; border: 0; }
+.muse-romance-options > legend { margin-bottom: 0.55rem; color: #59645c; font-size: 0.82rem; font-weight: 700; }
+.muse-romance-options__choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+.muse-romance-choice {
+  position: relative;
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+.muse-romance-choice__content {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 76px;
+  padding: 0.7rem;
+  border: 1px solid rgba(172, 132, 80, 0.4);
+  border-radius: 15px;
+  color: #293f35;
+  background: linear-gradient(145deg, rgba(255, 253, 247, 0.97), rgba(244, 236, 219, 0.92));
+  box-shadow: inset 0 1px #fff;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.muse-romance-choice:hover .muse-romance-choice__content { transform: translateY(-2px); border-color: rgba(172, 132, 80, 0.82); }
+.muse-romance-choice[data-selected="true"] .muse-romance-choice__content { border-color: #ac8450; box-shadow: 0 0 0 2px rgba(172, 132, 80, 0.18), inset 0 1px #fff; }
+.muse-romance-choice__input:focus-visible + .muse-romance-choice__content { outline: 3px solid #70566d; outline-offset: 3px; }
+.muse-romance-choice__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: #88445d;
+  background: linear-gradient(145deg, #ffe7ae, #e9a6a0);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.7), 0 3px 9px rgba(41, 63, 53, 0.13);
+}
+.muse-romance-choice__icon svg { width: 27px; height: 27px; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.muse-romance-choice--spicy .muse-romance-choice__icon { color: #795027; background: linear-gradient(145deg, #fff0b8, #eaa17e); }
+.muse-romance-choice--none .muse-romance-choice__content { min-height: 56px; }
+.muse-romance-choice--none .muse-romance-choice__icon { flex-basis: 36px; width: 36px; height: 36px; color: #476a58; background: linear-gradient(145deg, #eef2df, #c8d9bd); }
+.muse-romance-choice--none .muse-romance-choice__icon svg { width: 23px; height: 23px; }
+.muse-romance-choice--none { grid-column: 1 / -1; }
+.muse-romance-choice__label { min-width: 0; font-size: 0.88rem; font-weight: 700; line-height: 1.35; }
+.muse-romance-panel__notice { margin: 0.8rem 0 0; color: #4e5b4d; font-size: 0.9rem; line-height: 1.6; }
+.muse-romance-panel__confirmation { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.75rem 0; line-height: 1.65; }
+.muse-romance-panel__confirmation input { flex: 0 0 auto; margin-top: 0.35rem; }
+@media (max-width: 700px) {
+  .muse-site-header .atelier-header nav[data-open="true"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem;
+    margin: 0.25rem 0 0.65rem;
+    padding: 0.5rem;
+    border: 1px solid rgba(172, 132, 80, 0.55);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(255, 252, 243, 0.98), rgba(241, 233, 215, 0.96));
+    box-shadow: 0 12px 28px rgba(23, 37, 29, 0.14), inset 0 1px #fff;
+  }
+  .muse-site-header .atelier-header nav a.muse-nav-link { min-height: 44px; gap: 0.35rem; padding: 0.35rem 0.45rem; font-size: 0.72rem; }
+  .muse-nav-icon { flex-basis: 24px; width: 24px; height: 24px; }
+  .muse-nav-icon svg { width: 14px; height: 14px; }
+  .muse-romance-panel { padding: 0.75rem; }
+  .muse-romance-options__choices { gap: 0.5rem; }
+  .muse-romance-choice__content { gap: 0.5rem; min-height: 72px; padding: 0.55rem; }
+  .muse-romance-choice__icon { flex-basis: 40px; width: 40px; height: 40px; }
+  .muse-romance-choice__icon svg { width: 24px; height: 24px; }
+  .muse-romance-choice__label { font-size: 0.78rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .muse-site-header .atelier-header nav a.muse-nav-link,
+  .muse-romance-choice__content { transition: none; }
+  .muse-romance-choice:hover .muse-romance-choice__content { transform: none; }
+}

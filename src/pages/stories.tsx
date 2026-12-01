@@ -26,7 +26,7 @@ export default function StoriesPage() {
           </article>
           <article className="atelier-card muse-story-path muse-story-path--shared">
             <span className="muse-story-path__mark" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none"><path d="M6 20c0-4 2.4-6.5 5.5-6.5S17 16 17 20v2H6v-2Zm9.5-1c.6-3.5 2.7-5.5 5.5-5.5s5 2.3 5 6v2h-9" /><circle cx="11.5" cy="9" r="3" /><circle cx="21" cy="10" r="2.5" /><path d="M7 25h18" /></svg>
+              <svg viewBox="0 0 32 32" fill="none"><circle cx="11" cy="8.5" r="3" /><circle cx="21" cy="9.5" r="2.5" /><path d="M5 21c.3-3.8 2.3-5.8 6-5.8s5.7 2 6 5.8v.5H5V21Zm11.5-3.8c.8-1.4 2-2.1 3.8-2.1 3.1 0 4.7 2.1 4.7 5.4v1h-7.4" /><path d="M4 26c4-1.6 8-1.6 12 0 4-1.6 8-1.6 12 0M16 25.5V29" /></svg>
             </span>
             <h2>{copy.sharedTitle}</h2>
             <p>{copy.sharedDescription}</p>
