@@ -116,7 +116,7 @@ export default function Home() {
           </Link>
           <Link href="/shared#new" className="muse-home-choice muse-home-choice--shared" aria-labelledby="shared-story-title">
             <span className="muse-home-choice__number" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M3 13c4-7 11-8 16-3l3-2-1 7c-1 6-10 8-16 3l-2 2v-7Z" /><circle cx="15" cy="12" r="1" /></svg>
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="8.5" cy="8" r="3" /><circle cx="16.5" cy="9" r="2.5" /><path d="M3 20c.3-3.8 2.1-5.7 5.5-5.7 2.4 0 4 .9 4.8 2.7M13.5 15.1c.8-.7 1.8-1 3-1 2.6 0 4.1 1.7 4.4 4.9V20h-7" /></svg>
             </span>
             <div>
               <p className="atelier-eyebrow">{interfaceText('homeForSomeone', language)}</p>

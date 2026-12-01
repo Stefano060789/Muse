@@ -46,11 +46,17 @@ fieldset { min-width: 0; }
   z-index: -2;
   pointer-events: none;
   background-image:
-    linear-gradient(180deg, #1a2e2924 0%, #1a2e2905 34%, #1a2e2933 100%),
+    radial-gradient(ellipse at 72% 24%, rgba(255, 210, 132, 0.16), transparent 46%),
+    linear-gradient(180deg, #1a2e2920 0%, #1a2e2905 34%, #1a2e292b 100%),
     url('/illustrations/v0-renaissance-landscape.webp');
-  background-position: center, center 52%;
-  background-size: cover;
+  background-position: center, center, center 52%;
+  background-size: 120% 120%, auto, cover;
   background-repeat: no-repeat;
+  animation: muse-landscape-drift 42s ease-in-out infinite alternate;
+}
+@keyframes muse-landscape-drift {
+  from { background-position: center, center, center 52%; }
+  to { background-position: center, center, center 48%; }
 }
 .muse-world::before {
   content: "";
@@ -668,9 +674,9 @@ main.atelier-page:not(.atelier-home) button.atelier-button {
   -webkit-backdrop-filter: blur(14px);
 }
 main.atelier-page {
-  background: linear-gradient(135deg, rgba(255, 252, 243, 0.84), rgba(243, 239, 226, 0.73)) !important;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: linear-gradient(135deg, rgba(255, 252, 243, 0.78), rgba(243, 239, 226, 0.66)) !important;
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
 }
 main.atelier-page.atelier-home {
   background: linear-gradient(180deg, rgba(244, 238, 220, 0.34), rgba(243, 240, 232, 0.64)) !important;
@@ -723,24 +729,50 @@ main.atelier-page.atelier-home {
   box-shadow: 0 12px 32px rgba(23, 37, 29, 0.18), inset 0 1px #fff;
   backdrop-filter: blur(9px);
   -webkit-backdrop-filter: blur(9px);
+  position: relative;
+  isolation: isolate;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  background: radial-gradient(circle at 100% 0%, rgba(232, 202, 141, 0.2), transparent 43%), linear-gradient(145deg, rgba(255, 252, 243, 0.96), rgba(246, 239, 222, 0.9));
+}
+.atelier-home .muse-home-choice::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(172, 132, 80, 0.28);
+  border-radius: 11px;
+  pointer-events: none;
+}
+.atelier-home .muse-home-choice:hover,
+.atelier-home .muse-home-choice:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(172, 132, 80, 0.96);
+  box-shadow: 0 18px 38px rgba(23, 37, 29, 0.24), inset 0 1px #fff;
 }
 .muse-home-choice__number {
+  width: 52px;
+  height: 52px;
   border: 1px solid currentColor !important;
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.72), inset 0 1px rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.72), inset 0 1px rgba(255, 255, 255, 0.8), 0 5px 12px rgba(41, 63, 53, 0.16);
 }
 .muse-home-choice--myself .muse-home-choice__number {
-  color: #536b45;
-  background: linear-gradient(145deg, #f7eed9, #dce7d0) !important;
+  color: #245d49;
+  background: linear-gradient(145deg, #fff1bd, #a9cf9f) !important;
 }
 .muse-home-choice:not(.muse-home-choice--myself):not(.muse-home-choice--shared) .muse-home-choice__number {
-  color: #3f6872;
-  background: linear-gradient(145deg, #f4f4e9, #d4e4e5) !important;
+  color: #245a70;
+  background: linear-gradient(145deg, #e9f1ca, #95c7d0) !important;
 }
 .muse-home-choice--shared .muse-home-choice__number {
-  color: #985d48;
-  background: linear-gradient(145deg, #fbf0dd, #efd0bd) !important;
+  color: #88445d;
+  background: linear-gradient(145deg, #ffe7ae, #e9937e) !important;
 }
-.muse-home-choice__number svg { stroke: currentColor; stroke-width: 1.55; }
+.muse-home-choice__number svg { width: 27px; height: 27px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) {
+  .muse-world::after { animation: none; }
+  .atelier-home .muse-home-choice { transition: none; }
+  .atelier-home .muse-home-choice:hover,
+  .atelier-home .muse-home-choice:focus-visible { transform: none; }
+}
 .muse-story-path__mark { color: #69516d; }
 .muse-story-path:nth-child(2) .muse-story-path__mark { color: #497075; }
 .muse-mood:nth-child(1) .muse-mood__icon { color: #8a6031; background: linear-gradient(145deg, #fbf0d8, #e8d2aa); }
