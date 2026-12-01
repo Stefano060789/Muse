@@ -79,12 +79,6 @@ export default function Home() {
               <p>{interfaceText('sampleNote', language)}</p>
             </div>
           </div>
-          <figure className="muse-home-art" aria-hidden="true">
-            <div className="muse-home-art__mount">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/illustrations/v0-renaissance-landscape.webp" width="1264" height="848" alt="" fetchPriority="high" />
-            </div>
-          </figure>
         </section>
         {libraryReady && !libraryError && returnStory && <section className="atelier-card muse-home-return" aria-label={activeStory ? pageText('continueStory', language) : pageText('readStory', language)}>
             <div>

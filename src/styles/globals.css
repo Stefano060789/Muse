@@ -36,10 +36,21 @@ fieldset { min-width: 0; }
 .muse-world {
   position: relative;
   isolation: isolate;
-  background:
-    radial-gradient(ellipse at 3% 16%, #dce2cd80, transparent 42%),
-    radial-gradient(ellipse at 97% 60%, #e8d5ad60, transparent 38%),
-    var(--paper);
+  min-height: 100vh;
+  background: transparent !important;
+}
+.muse-world::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg, #1a2e2924 0%, #1a2e2905 34%, #1a2e2933 100%),
+    url('/illustrations/v0-renaissance-landscape.webp');
+  background-position: center, center 52%;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 .muse-world::before {
   content: "";
@@ -47,53 +58,9 @@ fieldset { min-width: 0; }
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: repeating-linear-gradient(0deg, #a47c3f06 0 1px, transparent 1px 4px);
-  mask-image: linear-gradient(#000, transparent 750px);
+  background-image: repeating-linear-gradient(0deg, #6b57300a 0 1px, transparent 1px 5px);
+  mask-image: linear-gradient(#000, transparent 82vh);
 }
-.muse-page-illustration {
-  position: relative;
-  width: min(1120px, calc(100% - 2rem));
-  height: clamp(150px, 22vw, 250px);
-  margin: 0 auto;
-  padding: 0.75rem;
-  border: 1px solid #ad8e5c;
-  background: linear-gradient(135deg, #e5d5b6, #f8f3e8 35%, #c5a878);
-  box-shadow: 0 18px 38px #293d3518;
-}
-.muse-page-illustration::before {
-  content: "";
-  position: absolute;
-  inset: 0.38rem;
-  z-index: 1;
-  border: 1px solid #ffffff9c;
-  pointer-events: none;
-}
-.muse-page-illustration img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 66%;
-  border: 1px solid #8f7956;
-  border-radius: 42% 42% 2px 2px;
-  box-shadow: inset 0 0 30px #293d3530;
-}
-.muse-illustration-seal {
-  position: absolute;
-  z-index: 2;
-  bottom: -20px;
-  left: calc(50% - 24px);
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid #a98b5c;
-  border-radius: 50%;
-  background: #f3f0e8;
-  color: #70566d;
-  box-shadow: 0 3px 12px #293d3518;
-}
-.muse-illustration-seal svg { width: 30px; height: 30px; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 .muse-world > main { background: transparent !important; }
 
 /* Legacy screens share the same surface while keeping their local layout. */
@@ -256,11 +223,7 @@ main button.muse-mood[aria-pressed="true"] { border-color: var(--ink); backgroun
 .muse-home-sample p { margin: 0.2rem 0 0; font-size: 0.73rem; color: var(--muted); }
 .muse-home-arrow { display: inline-block; flex-shrink: 0; font-size: 1.5rem; line-height: 1; font-weight: 400; }
 [dir="rtl"] .muse-home-arrow { transform: scaleX(-1); }
-.muse-home-art { margin: 0; min-width: 0; }
-.muse-home-art__mount { position: relative; padding: 8px; border: 1px solid #aa936d; border-radius: 48% 48% 18px 18px; overflow: hidden; background: #ede3ce; box-shadow: 0 20px 36px -24px #293d3566; }
-.muse-home-art__mount::after { content: ""; position: absolute; inset: 3px; border: 1px solid #c4b38d; pointer-events: none; }
-.muse-home-art picture, .muse-home-art img { display: block; width: 100%; }
-.muse-home-art img { height: auto; aspect-ratio: 6 / 7; object-fit: cover; }
+
 .muse-home-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.75rem; }
 .muse-home-choice { display: flex; align-items: flex-start; gap: 1.2rem; position: relative; padding: 1.6rem; color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 20px; background: #fffdf5; box-shadow: 0 10px 24px #293d350a; transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
 .muse-home-choice--shared { background: #e4e8db80; border-color: #c9d0bc; }
@@ -338,10 +301,6 @@ main button.muse-mood[aria-pressed="true"] { border-color: var(--ink); backgroun
   .muse-home-sample { margin-top: 0.6rem; }
   .muse-home-sample a { font-size: 0.82rem; gap: 1rem; }
   .muse-home-sample p { margin: 0; font-size: 0.7rem; }
-  .muse-home-art__mount { padding: 5px; }
-  .muse-home-art__mount { border-radius: 20px; }
-  .muse-home-art__mount::after { inset: 2px; }
-  .muse-home-art img { aspect-ratio: 960 / 418; }
   .muse-home-paths { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; margin-top: 1.25rem; }
   .muse-home-choice { padding: 1.15rem; gap: 1rem; }
   .muse-home-choice__number { width: 30px; height: 39px; font-size: 1.05rem; }
@@ -520,9 +479,7 @@ main button.muse-mood[aria-pressed="true"] { border-color: var(--ink); backgroun
 .atelier-home .atelier-shell { max-width: 1120px; }
 .muse-home-hero { grid-template-columns: 0.9fr 1.1fr; }
 .muse-home-hero h1 { color: var(--ink); }
-.muse-home-art__mount { padding: 6px; border: 0; border-radius: 46% 46% 14px 14px; background: #fffdf7; }
-.muse-home-art__mount::after { display: none; }
-.muse-home-art img { aspect-ratio: 1.55; object-fit: cover; }
+
 .muse-home-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-block: 2rem; }
 .muse-home-choice, .muse-home-choice--shared {
   padding: 1.15rem; gap: 0.8rem; border-color: var(--line); border-radius: 15px; background: var(--surface);
@@ -547,8 +504,6 @@ main button.muse-mood[aria-pressed="true"] { border-color: var(--ink); backgroun
   .atelier-header .muse-nav-account { order: 1; }
   .muse-site-header .atelier-header nav { order: 3; margin: 0; }
   .muse-home-hero { grid-template-columns: minmax(0, 1fr); }
-  .muse-home-art__mount { border-radius: 43% 43% 14px 14px; }
-  .muse-home-art img { aspect-ratio: 1.6; }
   .muse-home-paths { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -696,14 +651,114 @@ main.atelier-page:not(.atelier-home) button.atelier-button {
 .atelier-footer > div { position: relative; }
 .atelier-footer .atelier-brand { color: #293f35; }
 @media (max-width: 700px) {
-  .muse-page-illustration { width: calc(100% - 1.25rem); height: clamp(118px, 29vw, 170px); padding: 0.45rem; }
-  .muse-page-illustration img { border-radius: 34% 34% 2px 2px; }
-  .muse-illustration-seal { bottom: -16px; width: 40px; height: 40px; left: calc(50% - 20px); }
-  .muse-illustration-seal svg { width: 25px; height: 25px; }
   main.atelier-page:not(.atelier-home) .atelier-shell { padding-top: 2rem; }
 }
 @media (max-height: 480px) and (min-width: 701px) {
-  .muse-page-illustration { height: 96px; padding: 0.45rem; }
-  .muse-page-illustration img { object-position: center 74%; }
   main.atelier-page:not(.atelier-home) .atelier-shell { padding-top: 1.15rem; }
+}
+
+/* Keep the Renaissance landscape continuous behind the full app, with parchment glass for legible copy. */
+.muse-world { background: transparent !important; }
+.muse-site-header {
+  position: relative;
+  z-index: 1;
+  border-bottom: 1px solid #ac845084;
+  background: rgba(248, 245, 237, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+main.atelier-page {
+  background: linear-gradient(135deg, rgba(255, 252, 243, 0.84), rgba(243, 239, 226, 0.73)) !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+main.atelier-page.atelier-home {
+  background: linear-gradient(180deg, rgba(244, 238, 220, 0.34), rgba(243, 240, 232, 0.64)) !important;
+}
+.atelier-footer {
+  border-top-color: #ac845084;
+  background: rgba(235, 227, 207, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.muse-world > details > summary {
+  width: fit-content;
+  padding: 0.6rem 1rem;
+  border: 1px solid #ac845084;
+  border-radius: 8px;
+  background: rgba(248, 244, 232, 0.92);
+  color: #293f35;
+  font-weight: 600;
+}
+.atelier-home .atelier-shell { padding-block: clamp(1rem, 3vw, 2.2rem) 1.5rem; }
+.muse-home-hero { grid-template-columns: minmax(0, 1fr); margin-block: 0.5rem 1.5rem; }
+.muse-home-hero__copy {
+  position: relative;
+  width: min(100%, 850px);
+  padding: clamp(1.5rem, 4.5vw, 3.6rem);
+  border: 1px solid #b89b66;
+  border-radius: 5px;
+  background: rgba(251, 247, 237, 0.92);
+  box-shadow: 0 24px 65px rgba(23, 37, 29, 0.24), inset 0 1px #fff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.muse-home-hero__copy::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(172, 132, 80, 0.38);
+  pointer-events: none;
+}
+.muse-home-kicker { color: #7b5b35 !important; }
+.muse-home-hero h1 { max-width: 14ch; margin-block: 0.8rem 1rem; color: #293f35; }
+.muse-home-intro { max-width: 50ch; color: #3d5147; }
+.muse-home-sample { margin-top: 1.25rem; }
+.muse-home-sample p { color: #4e5b4d; }
+.muse-home-paths { margin-block: 1.5rem 2rem; }
+.atelier-home .muse-home-choice,
+.atelier-home .muse-home-choice--shared {
+  border-color: rgba(172, 132, 80, 0.72);
+  background: rgba(252, 248, 239, 0.91);
+  box-shadow: 0 12px 32px rgba(23, 37, 29, 0.18), inset 0 1px #fff;
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+.muse-home-choice__number {
+  border: 1px solid currentColor !important;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.72), inset 0 1px rgba(255, 255, 255, 0.8);
+}
+.muse-home-choice--myself .muse-home-choice__number {
+  color: #536b45;
+  background: linear-gradient(145deg, #f7eed9, #dce7d0) !important;
+}
+.muse-home-choice:not(.muse-home-choice--myself):not(.muse-home-choice--shared) .muse-home-choice__number {
+  color: #3f6872;
+  background: linear-gradient(145deg, #f4f4e9, #d4e4e5) !important;
+}
+.muse-home-choice--shared .muse-home-choice__number {
+  color: #985d48;
+  background: linear-gradient(145deg, #fbf0dd, #efd0bd) !important;
+}
+.muse-home-choice__number svg { stroke: currentColor; stroke-width: 1.55; }
+.muse-story-path__mark { color: #69516d; }
+.muse-story-path:nth-child(2) .muse-story-path__mark { color: #497075; }
+.muse-mood:nth-child(1) .muse-mood__icon { color: #8a6031; background: linear-gradient(145deg, #fbf0d8, #e8d2aa); }
+.muse-mood:nth-child(2) .muse-mood__icon { color: #56734d; background: linear-gradient(145deg, #eef2df, #d2dfc6); }
+.muse-mood:nth-child(3) .muse-mood__icon { color: #53668a; background: linear-gradient(145deg, #e9eef5, #d0d9e9); }
+.muse-mood:nth-child(4) .muse-mood__icon { color: #9b5f4c; background: linear-gradient(145deg, #f8ebe0, #ebcbb9); }
+.muse-home-return { background: rgba(245, 247, 236, 0.93); }
+@media (max-width: 700px) {
+  .muse-home-hero__copy { padding: 1.5rem; }
+  .muse-home-paths { margin-top: 1rem; }
+}
+@media (max-height: 480px) {
+  .atelier-home .atelier-shell { padding-block: 0.7rem 1rem; }
+  .muse-home-hero { margin-block: 0 0.8rem; }
+  .muse-home-hero__copy { padding: 1rem 1.25rem; }
+  .muse-home-hero h1 { margin-block: 0.45rem; font-size: clamp(2.2rem, 7vw, 3.2rem); }
+  .muse-home-intro { font-size: 0.9rem; line-height: 1.45; }
+  .muse-home-sample { margin-top: 0.65rem; }
+  .muse-home-sample a { min-height: 40px; padding-block: 0.45rem; }
+  .muse-home-paths { margin-block: 0.8rem 1rem; }
 }
