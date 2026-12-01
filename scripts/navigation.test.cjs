@@ -27,7 +27,12 @@ function load(relative) {
 const Navigation = load('src/components/SiteNavigation.tsx').default
 const App = load('src/pages/_app.tsx').default
 const StoriesPage = load('src/pages/stories.tsx').default
+const globalCss = fs.readFileSync(path.join(root, 'src/styles/globals.css'), 'utf8')
 const render = element => renderToStaticMarkup(element)
+const fullPageArtwork = globalCss.match(/\.muse-world::after\s*\{([^}]+)\}/)?.[1] || ''
+assert.match(fullPageArtwork, /position:\s*fixed/, 'The landscape spans the viewport behind every route')
+assert.match(fullPageArtwork, /background-size:\s*cover/, 'The landscape fills the viewport')
+assert.match(fullPageArtwork, /url\(['"]\/illustrations\/v0-renaissance-landscape\.webp['"]\)/, 'The shared Renaissance landscape is the page backdrop')
 const expected = ['Myself', 'My Story', 'Shared Story', 'Archive', 'Pricing']
 for (const [pathname, selected] of [
   ['/', null], ['/story', 'My Story'], ['/my-stories', 'My Story'], ['/myself', 'Myself'],
@@ -69,9 +74,8 @@ for (const pathname of ['/', '/story', '/library', '/billing', '/privacy', '/cre
   }))
   assert.equal((html.match(/aria-label="Main navigation"/g) || []).length, 1, pathname)
   assert.ok(html.indexOf('<header') < html.indexOf('<main'), 'Navigation precedes page content')
-  if (!['/', '/story'].includes(pathname)) assert.ok(html.indexOf('<header') < html.indexOf('<img'), 'Navigation precedes decoration')
+  assert.ok(!html.includes('muse-page-illustration'), `${pathname} uses the shared full-page art instead of a confined banner`)
   if (pathname === '/story') {
-    assert.ok(!html.includes('muse-page-illustration'), 'Personal reading has no decorative banner')
     assert.ok(/<details[^>]*><summary>Help, privacy and about Muse<\/summary>/.test(html), 'Personal reading keeps the footer collapsed')
   }
 }

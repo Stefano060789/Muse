@@ -3,7 +3,6 @@ import { Component, type ErrorInfo, type ReactNode } from 'react'
 import dynamic from 'next/dynamic'
 import SiteFooter from '../components/SiteFooter'
 import AppInstallSupport from '../components/AppInstallSupport'
-import PageIllustration from '../components/PageIllustration'
 import SiteNavigation from '../components/SiteNavigation'
 import { useInterfaceLanguage } from '../lib/interfaceLanguage'
 import { publicNavigationCopy } from '../lib/publicNavigationCopy'
@@ -71,17 +70,14 @@ export default function App({ Component, pageProps, router }: AppProps) {
     <ClientErrorBoundary>
       <AppInstallSupport />
       <div className="muse-world">
-        {!['/shared', '/couples'].includes(router.pathname) ? <>
-          <SiteNavigation pathname={router.pathname === '/story' && router.query?.read === '1' ? '/library' : router.pathname} interfaceLanguage={interfaceLanguage} />
-          {!['/', '/story'].includes(router.pathname) ? <PageIllustration pathname={router.pathname} /> : null}
-        </> : null}
+        {!['/shared', '/couples'].includes(router.pathname) ? <SiteNavigation pathname={router.pathname === '/story' && router.query?.read === '1' ? '/library' : router.pathname} interfaceLanguage={interfaceLanguage} /> : null}
         <StoryProgressNotifications />
         <Component {...pageProps} />
+        {['/shared', '/couples', '/story'].includes(router.pathname) ? <details style={{ maxWidth: 850, margin: '1rem auto', padding: '0 1.5rem' }}>
+          <summary>{publicNavigationCopy(interfaceLanguage).information}</summary>
+          <SiteFooter />
+        </details> : <SiteFooter />}
       </div>
-      {['/shared', '/couples', '/story'].includes(router.pathname) ? <details style={{ maxWidth: 850, margin: '1rem auto', padding: '0 1.5rem' }}>
-        <summary>{publicNavigationCopy(interfaceLanguage).information}</summary>
-        <SiteFooter />
-      </details> : <SiteFooter />}
     </ClientErrorBoundary>
   )
 }
