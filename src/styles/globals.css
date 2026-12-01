@@ -52,31 +52,48 @@ fieldset { min-width: 0; }
 }
 .muse-page-illustration {
   position: relative;
-  width: min(920px, calc(100% - 2rem));
-  height: clamp(86px, 14vw, 160px);
+  width: min(1120px, calc(100% - 2rem));
+  height: clamp(150px, 22vw, 250px);
   margin: 0 auto;
-  padding-top: 1rem;
+  padding: 0.75rem;
+  border: 1px solid #ad8e5c;
+  background: linear-gradient(135deg, #e5d5b6, #f8f3e8 35%, #c5a878);
+  box-shadow: 0 18px 38px #293d3518;
+}
+.muse-page-illustration::before {
+  content: "";
+  position: absolute;
+  inset: 0.38rem;
+  z-index: 1;
+  border: 1px solid #ffffff9c;
+  pointer-events: none;
 }
 .muse-page-illustration img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 53%;
-  border: 1px solid var(--stone);
-  border-radius: 3px;
-  box-shadow: 0 10px 32px #293d3514;
+  object-position: center 66%;
+  border: 1px solid #8f7956;
+  border-radius: 42% 42% 2px 2px;
+  box-shadow: inset 0 0 30px #293d3530;
 }
 .muse-illustration-seal {
   position: absolute;
-  bottom: -6px;
-  left: calc(50% - 6px);
-  width: 12px;
-  height: 12px;
-  background: #d8bd8f;
-  border: 3px solid var(--paper);
-  transform: rotate(45deg);
+  z-index: 2;
+  bottom: -20px;
+  left: calc(50% - 24px);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #a98b5c;
+  border-radius: 50%;
+  background: #f3f0e8;
+  color: #70566d;
+  box-shadow: 0 3px 12px #293d3518;
 }
+.muse-illustration-seal svg { width: 30px; height: 30px; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 .muse-world > main { background: transparent !important; }
 
 /* Legacy screens share the same surface while keeping their local layout. */
@@ -599,3 +616,94 @@ main.atelier-page button:not(.muse-nav-toggle):not(.atelier-button):not(.atelier
 .muse-home-choice, .muse-home-choice--shared { border-color: #ded8cb; background: #fffdf5; }
 .muse-home-choice--shared { background: #e4e8db80; border-color: #c9d0bc; }
 .muse-home-return { background: linear-gradient(145deg, #f8fbf3, #e5ecdd); }
+
+/* Folio-like framing carries the homepage painting and botanical language into each route. */
+main.atelier-page:not(.atelier-home) .atelier-shell { padding-top: clamp(2rem, 3vw, 3rem); }
+main.atelier-page:not(.atelier-home) .atelier-title {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.35rem 0 2rem;
+  padding: 0 0.15rem 1rem;
+  border-bottom: 1px solid #bca477;
+  font-size: clamp(2.5rem, 5.4vw, 4.35rem);
+  letter-spacing: -0.045em;
+}
+main.atelier-page:not(.atelier-home) .atelier-title::after {
+  content: "";
+  position: absolute;
+  bottom: -0.3rem;
+  left: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  transform: translateX(-50%) rotate(45deg);
+  border: 1px solid #967542;
+  background: #f3f0e8;
+}
+main.atelier-page:not(.atelier-home) .atelier-eyebrow {
+  margin: 0 0 0.6rem;
+  color: #70566d;
+  font-size: 0.69rem;
+  letter-spacing: 0.19em;
+}
+main.atelier-page:not(.atelier-home) .atelier-card {
+  position: relative;
+  border: 1px solid #c9b68f;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #fffdf8, #f4eddd);
+  box-shadow: 0 14px 34px #293d3510, inset 0 1px #fff;
+}
+main.atelier-page:not(.atelier-home) .atelier-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid #d7c6a55c;
+  border-radius: 4px;
+  pointer-events: none;
+}
+main.atelier-page:not(.atelier-home) .muse-story-path__mark {
+  width: 64px;
+  height: 64px;
+  border: 1px solid #b99a66;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #fff9e8, #eadfc9);
+  box-shadow: inset 0 0 0 4px #fffefa, 0 3px 10px #293d3510;
+}
+.muse-story-path__mark svg { width: 34px; height: 34px; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+main.atelier-page:not(.atelier-home) .muse-story-path h2 { color: #70566d; }
+main.atelier-page:not(.atelier-home) button:not(.atelier-button):not(.atelier-secondary):not([aria-pressed="true"]) {
+  border-color: #bca477;
+  border-radius: 8px;
+  background: #f6efdf !important;
+  color: #293f35 !important;
+  box-shadow: inset 0 1px #fffdf8;
+}
+main.atelier-page:not(.atelier-home) a[style*="background"] {
+  border-color: #293f35 !important;
+  border-radius: 8px !important;
+  background: #293f35 !important;
+  color: #fffdf8 !important;
+}
+main.atelier-page:not(.atelier-home) .atelier-button,
+main.atelier-page:not(.atelier-home) button.atelier-button {
+  border-radius: 8px;
+  box-shadow: 0 3px 10px #293f3520;
+}
+.atelier-footer {
+  background: linear-gradient(180deg, #ece5d5, #e5dece);
+  border-top-color: #c9b68f;
+}
+.atelier-footer > div { position: relative; }
+.atelier-footer .atelier-brand { color: #293f35; }
+@media (max-width: 700px) {
+  .muse-page-illustration { width: calc(100% - 1.25rem); height: clamp(118px, 29vw, 170px); padding: 0.45rem; }
+  .muse-page-illustration img { border-radius: 34% 34% 2px 2px; }
+  .muse-illustration-seal { bottom: -16px; width: 40px; height: 40px; left: calc(50% - 20px); }
+  .muse-illustration-seal svg { width: 25px; height: 25px; }
+  main.atelier-page:not(.atelier-home) .atelier-shell { padding-top: 2rem; }
+}
+@media (max-height: 480px) and (min-width: 701px) {
+  .muse-page-illustration { height: 96px; padding: 0.45rem; }
+  .muse-page-illustration img { object-position: center 74%; }
+  main.atelier-page:not(.atelier-home) .atelier-shell { padding-top: 1.15rem; }
+}

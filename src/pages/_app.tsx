@@ -73,7 +73,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
       <div className="muse-world">
         {!['/shared', '/couples'].includes(router.pathname) ? <>
           <SiteNavigation pathname={router.pathname === '/story' && router.query?.read === '1' ? '/library' : router.pathname} interfaceLanguage={interfaceLanguage} />
-          {!['/', '/story'].includes(router.pathname) ? <PageIllustration pathname={router.pathname} /> : null}
+          {!['/', '/story'].includes(router.pathname) ? <PageIllustration /> : null}
         </> : null}
         <StoryProgressNotifications />
         <Component {...pageProps} />

@@ -1402,7 +1402,7 @@ export default function SharedStoryPage() {
         <meta name="robots" content="noindex, nofollow" />
       </Head>
       <SiteNavigation pathname="/shared" recipient={Boolean(playToken)} interfaceLanguage={interfaceLanguage} />
-      {!playToken && !creator ? <PageIllustration pathname="/shared" /> : null}
+      {!playToken && !creator ? <PageIllustration /> : null}
       <div style={{ maxWidth: 850, margin: '0 auto', padding: 'clamp(1rem, 4vw, 1.5rem)' }}>
         {error || interaction.error || narrator.error ? <p role="alert" style={{ ...cardStyle, color: '#a14329' }}>{error || interaction.error || narrator.error}{(error || interaction.error || narrator.error).includes('Visit /billing') ? <> <Link href="/billing">See Muse Plus benefits and subscribe</Link>.</> : null}</p> : null}
         {error.toLowerCase().includes('sign in') && playToken ? <p style={cardStyle}><Link href="/account">Sign in to Muse</Link>, then reopen this private story link to join the cooperative adventure.</p> : null}
