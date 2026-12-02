@@ -104,7 +104,7 @@ function homeLibrary(entries, error = null, selectionError = false) {
   const component = mount('src/pages/index.tsx', {
     interfaceLanguage: { useInterfaceLanguage: () => 'en-US', interfaceText: key => ({
       homeTitle: 'A story to get lost in.', homeGiftTitle: 'A gift story they’ll remember.',
-      homeSubtitle: 'Muse turns your memories, interests, and relationships into stories you can keep building together.',
+      homeSubtitle: 'Bring a memory, a feeling, or a little curiosity. Tellumia turns it into a story made just for you—or one to share with someone you love.',
       welcomeEyebrow: 'Small adventures. Personal meaning.', homeMyself: 'Myself',
       homeJustForYou: 'Just for you', homeForSomeone: 'For someone else',
       homeCreatePersonal: 'My stories', homeOpenPersonal: 'Open My stories',
@@ -173,14 +173,15 @@ function main() {
       entry('completed', '2026-10-17T00:00:00.000Z', true)
     ])
     const tree = ui.flushEffects()
-    assert.ok(text(tree).includes('Muse turns your memories, interests, and relationships into stories you can keep building together.'))
+    assert.ok(text(tree).includes('Bring a memory, a feeling, or a little curiosity. Tellumia turns it into a story made just for you—or one to share with someone you love.'))
     assert.ok(!text(tree).includes('A gift story they’ll remember.'), 'The hero has one clear headline')
     assert.ok(nodes(tree).some(node => node.type === 'Link' && node.props.href === '/shared#new'
       && node.props['aria-labelledby'] === 'shared-story-title'), 'The whole Shared Story card is an accessible creation link')
     assert.ok(nodes(tree).some(node => node.type === 'Link' && node.props.href === '/myself'), 'Personal touches remain available')
     assert.ok(nodes(tree).some(node => node.type === 'Link' && node.props.href === '/demo'), 'The free sample remains available')
-    assert.ok(nodes(tree).some(node => node.type === 'img' && node.props.src === '/illustrations/v0-renaissance-landscape.webp'
-      && node.props.alt === ''), 'The supplied landscape is decorative')
+    const styles = fs.readFileSync(path.join(root, 'src/styles/globals.css'), 'utf8')
+    assert.ok(/\.muse-world::after\s*\{[^}]*url\('\/illustrations\/v0-renaissance-landscape\.webp'\)/s.test(styles),
+      'The supplied landscape stays a decorative background')
     assert.ok(text(tree).includes('Story newer-active'))
     assert.ok(text(tree).includes('2/3'))
     assert.equal(button(tree, 'Continue story').props.type, 'button')

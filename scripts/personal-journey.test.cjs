@@ -342,8 +342,8 @@ async function main() {
       providerMode = 'ok'
       assert.ok(failed.status >= 400)
       if (failure === 'invalid') {
-        assert.match(failed.body.error, /Muse tried once automatically/,
-          'The user is told when Muse has already retried an incomplete reply')
+        assert.match(failed.body.error, /Tellumia tried once automatically/,
+          'The user is told when Tellumia has already retried an incomplete reply')
         assert.match(failed.body.error, /Your answer is still in the box\. Click Send response again to retry\./,
           'Malformed response explains how to retry with the preserved answer')
         assert.match(failed.body.error, /This attempt was used; trying again will use another attempt\./,

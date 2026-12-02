@@ -31,14 +31,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
     const price = sandboxMonthlyPriceId()
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
-    if (!price || !siteUrl) throw new SharedStoryError('Muse Plus checkout is not configured yet.', 503)
+    if (!price || !siteUrl) throw new SharedStoryError('Tellumia Plus checkout is not configured yet.', 503)
     let origin: URL
     try { origin = new URL(siteUrl) } catch { throw new SharedStoryError('The public app URL is not configured correctly.', 503) }
     if (origin.protocol !== 'https:' && process.env.NODE_ENV === 'production') {
       throw new SharedStoryError('The public app URL must use HTTPS.', 503)
     }
     const current = await getBillingStatus(account.id)
-    if (current.status === 'active') throw new SharedStoryError('Muse Plus is already active on this account.', 409)
+    if (current.status === 'active') throw new SharedStoryError('Tellumia Plus is already active on this account.', 409)
     const stripe = stripeClient()
     await requireSandboxAccount(stripe)
     requireSandboxMonthlyPrice(await stripe.prices.retrieve(price))

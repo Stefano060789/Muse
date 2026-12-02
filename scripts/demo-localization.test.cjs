@@ -105,4 +105,4 @@ for (const language of languages) {
 }
 
 assert.equal(SAMPLE_STORY.title, demoLocalization('en-US').story.title)
-console.log(`PASS localized Muse demo copy, three-scene choices, browser-only narration and endings (${languages.length} locales)`)
+console.log(`PASS localized Tellumia demo copy, three-scene choices, browser-only narration and endings (${languages.length} locales)`)

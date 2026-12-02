@@ -13,7 +13,7 @@ export function recipientShareDetails(origin: string, token: string) {
     hostname === '[::1]' || hostname === '::1' || hostname === '0.0.0.0' ||
     /^127\./.test(hostname)
   const url = `${base.origin}/shared#play=${encodeURIComponent(token)}`
-  const text = 'I made a mystery for you in Muse. Open this link to explore the story and discover your message.'
+  const text = 'I made a mystery for you in Tellumia. Open this link to explore the story and discover your message.'
   return {
     url,
     text,

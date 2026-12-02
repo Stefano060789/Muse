@@ -29,18 +29,18 @@ export default function InstallApp() {
   }, [])
   if (installed) return null
   return <details style={{ padding: '0.75rem 0' }}>
-    <summary style={{ cursor: 'pointer' }}>Keep Muse on your home screen</summary>
-    <p style={{ lineHeight: 1.7 }}>{ios ? 'In Safari, open Share, then Add to Home Screen. If offered, keep Open as Web App enabled.' : available ? 'Install Muse to open it in its own app-like window.' : 'Open Muse in your device browser, then look for Install app or Add to Home screen in its menu. Availability depends on the browser.'}</p>
+    <summary style={{ cursor: 'pointer' }}>Keep Tellumia on your home screen</summary>
+    <p style={{ lineHeight: 1.7 }}>{ios ? 'In Safari, open Share, then Add to Home Screen. If offered, keep Open as Web App enabled.' : available ? 'Install Tellumia to open it in its own app-like window.' : 'Open Tellumia in your device browser, then look for Install app or Add to Home screen in its menu. Availability depends on the browser.'}</p>
     {available ? <button type="button" style={{ padding: '0.8rem 1rem', minHeight: 44, borderRadius: 24, cursor: 'pointer' }} onClick={async () => {
       const event = prompt.current
-      if (!event) { setMessage('Use your browser menu to install Muse.'); return }
+      if (!event) { setMessage('Use your browser menu to install Tellumia.'); return }
       try {
         await event.prompt()
         const result = await event.userChoice
-        setMessage(result.outcome === 'accepted' ? 'Installation accepted. Your browser will finish setup.' : 'Installation cancelled. You can keep using Muse here.')
+        setMessage(result.outcome === 'accepted' ? 'Installation accepted. Your browser will finish setup.' : 'Installation cancelled. You can keep using Tellumia here.')
       } catch { setMessage('The install prompt could not open. Use Install app in your browser menu instead.') }
       finally { prompt.current = null; setAvailable(false) }
-    }}>Install Muse</button> : null}
+    }}>Install Tellumia</button> : null}
     {message ? <p role="status">{message}</p> : null}
     <p style={{ fontSize: '0.9rem', lineHeight: 1.6 }}>An internet connection is still needed. Private stories are not cached for offline use. Installation does not sync your library or drafts across devices.</p>
   </details>

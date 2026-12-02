@@ -214,14 +214,14 @@ async function main() {
   difficulty.props.onChange({ target: { value: 'expert' } })
   nodes().find(node => node.props['aria-label'] === 'What story do you have in mind? (optional)').props.onChange({ target: { value: 'A fictional evening in a garden.' } })
   nodes().find(node => node.props['aria-label'] === 'What would you like to change or improve? (optional)').props.onChange({ target: { value: 'A gentle change in perspective.' } })
-  nodes().find(node => node.props['aria-label'] === 'What should Muse remember?').props.onChange({ target: { value: 'I love gardens' } })
+  nodes().find(node => node.props['aria-label'] === 'What should Tellumia remember?').props.onChange({ target: { value: 'I love gardens' } })
   await flush()
   const profileDictation = nodes().find(node => node.type === '../components/DictationButton')
   profileDictation.props.onStart()
   transcriptReceiver('I love gardens')
   profileDictation.props.onStop()
   await flush()
-  assert.equal(nodes().find(node => node.props['aria-label'] === 'What should Muse remember?').props.value, 'I love gardens',
+  assert.equal(nodes().find(node => node.props['aria-label'] === 'What should Tellumia remember?').props.value, 'I love gardens',
     'Inline personal touches retain dictated text')
   await click('Save')
   assert.equal(profile.about, 'I love gardens')
@@ -246,7 +246,7 @@ async function main() {
   await click('Continue')
   await click('Create story')
   const consentCopy = flatten(tree).filter(value => typeof value === 'string').join(' ')
-  assert.ok(consentCopy.includes('Muse’s AI') && consentCopy.includes('until I delete it'))
+  assert.ok(consentCopy.includes('Tellumia’s AI') && consentCopy.includes('until I delete it'))
   assert.ok(!consentCopy.includes('30 days'))
   assert.equal(requests.length, 0, 'AI consent still required')
   nodes().find(node => node.type === '../components/RomanceOptions').props.onChange('spicy')
@@ -378,7 +378,7 @@ async function main() {
   consentResponse.props.onChange({ target: { value: 'I step inside.' } })
   await flush()
   await click('Send response')
-  assert.ok(nodes().some(node => node.props.role === 'alert' && label(node).includes('Sign in and enable Muse AI processing')),
+  assert.ok(nodes().some(node => node.props.role === 'alert' && label(node).includes('Sign in and enable Tellumia AI processing')),
     'Submitting without consent explains the block')
   activeConsent[0].props.onChange(true)
   await flush()

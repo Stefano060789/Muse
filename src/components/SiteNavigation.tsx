@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { interfaceText } from '../lib/interfaceLanguage'
 import { storiesHubCopy } from '../lib/storiesHubCopy'
 import type { StoryLanguageCode } from '../lib/storyLanguage'
+import TellumiaBrand from './TellumiaBrand'
 
 export default function SiteNavigation({ pathname, recipient = false, interfaceLanguage = 'en-US' }: {
   pathname: string
@@ -29,9 +30,8 @@ export default function SiteNavigation({ pathname, recipient = false, interfaceL
       }
     }}>
       <div className="atelier-header">
-        <Link href="/" className="atelier-brand" aria-label={interfaceText('museHome', language)}>
-          <svg aria-hidden="true" viewBox="0 0 32 40" fill="none"><path d="M16 35V14M16 24C5 23 3 14 5 5c9 2 14 9 11 19Zm0 7c10 0 15-8 12-17-8 2-13 9-12 17Z" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"/></svg>
-          Muse
+        <Link href="/" className="atelier-brand" aria-label="Tellumia home">
+          <TellumiaBrand />
         </Link>
         {!recipient ? <>
           <button ref={menuButton} type="button" className="muse-nav-toggle"

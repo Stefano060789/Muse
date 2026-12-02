@@ -198,10 +198,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         ].includes(error.message)
         const invalidResponse = body.action === 'respond' && retryableResponseError
         const retryGuidance = current?.snapshot.status === 'exhausted'
-          ? `${automaticRetryAttempted ? 'Muse tried once automatically. ' : ''}This attempt was used, and no regular responses remain. Your saved scenes are safe. Click Retry closing scene to finish this chapter; that retry will use another attempt.`
+          ? `${automaticRetryAttempted ? 'Tellumia tried once automatically. ' : ''}This attempt was used, and no regular responses remain. Your saved scenes are safe. Click Retry closing scene to finish this chapter; that retry will use another attempt.`
           : current?.snapshot.choiceMode === 'suggested'
-            ? `${automaticRetryAttempted ? 'Muse tried once automatically. ' : ''}This attempt was used. Choose a story action again to retry; another attempt will be used.`
-            : `${automaticRetryAttempted ? 'Muse tried once automatically, but could not complete the reply. ' : ''}Your answer is still in the box. Click Send response again to retry. This attempt was used; trying again will use another attempt.`
+            ? `${automaticRetryAttempted ? 'Tellumia tried once automatically. ' : ''}This attempt was used. Choose a story action again to retry; another attempt will be used.`
+            : `${automaticRetryAttempted ? 'Tellumia tried once automatically, but could not complete the reply. ' : ''}Your answer is still in the box. Click Send response again to retry. This attempt was used; trying again will use another attempt.`
         return res.status(error instanceof SharedStoryError ? error.status : 503).json({
           error: invalidResponse
             ? `The AI could not prepare a story reply this time. ${retryGuidance}`

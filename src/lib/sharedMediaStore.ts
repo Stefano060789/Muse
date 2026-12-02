@@ -132,7 +132,7 @@ export class SupabaseMediaStore implements SharedMediaStore {
   async ready(requiredMime?: string) {
     const { data, error } = await this.storage.getBucket(SHARED_MEDIA_BUCKET)
     if (error || !data || data.public !== false) {
-      throw new SharedStoryError('Private media storage is not ready. Apply the Muse shared-story media migration and keep the Muse media bucket private.', 503)
+      throw new SharedStoryError('Private media storage is not ready. Apply the Tellumia shared-story media migration and keep the Tellumia media bucket private.', 503)
     }
     if (requiredMime && !data.allowed_mime_types?.includes(requiredMime)) {
       if (requiredMime === 'audio/mpeg') {

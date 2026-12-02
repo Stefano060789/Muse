@@ -55,7 +55,7 @@ for (const [pathname, selected] of [
   assert.ok(!/creator|operations/.test(nav), 'Private tools are not primary destinations')
 }
 const recipient = render(React.createElement(Navigation, { pathname: '/shared', recipient: true }))
-assert.ok(recipient.includes('Muse home'))
+assert.ok(recipient.includes('Tellumia home'))
 assert.ok(!recipient.includes('<nav'), 'Recipients have a quiet brand-only header')
 assert.ok(!recipient.includes('<button'), 'Recipients have no empty menu toggle')
 const italianNavigation = render(React.createElement(Navigation, { pathname: '/', interfaceLanguage: 'it-IT' }))
@@ -79,7 +79,7 @@ for (const pathname of ['/', '/story', '/library', '/billing', '/privacy', '/cre
   assert.ok(html.indexOf('<header') < html.indexOf('<main'), 'Navigation precedes page content')
   assert.ok(!html.includes('muse-page-illustration'), `${pathname} uses the shared full-page art instead of a confined banner`)
   if (pathname === '/story') {
-    assert.ok(/<details[^>]*><summary>Help, privacy and about Muse<\/summary>/.test(html), 'Personal reading keeps the footer collapsed')
+    assert.ok(/<details[^>]*><summary>Help, privacy and about Tellumia<\/summary>/.test(html), 'Personal reading keeps the footer collapsed')
   }
 }
 for (const pathname of ['/shared', '/couples']) {
@@ -88,6 +88,6 @@ for (const pathname of ['/shared', '/couples']) {
     pageProps: {}, router: { pathname }
   }))
   assert.equal((html.match(/aria-label="Main navigation"/g) || []).length, 1, 'Gift routes must not get duplicate menus')
-  assert.ok(/<details[^>]*><summary>Help, privacy and about Muse<\/summary>/.test(html), 'Gift pages keep the full footer collapsed')
+  assert.ok(/<details[^>]*><summary>Help, privacy and about Tellumia<\/summary>/.test(html), 'Gift pages keep the full footer collapsed')
 }
 console.log('PASS My stories hub and Archive navigation, selected routes, private exclusions and recipient simplicity')

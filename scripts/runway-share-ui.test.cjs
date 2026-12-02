@@ -38,5 +38,5 @@ for (const language of ['en-US', 'it-IT', 'es-ES', 'zh-CN', 'hi-IN', 'uk-UA', 'a
     `${language} must not present generation or replacement controls`)
 }
 assert.match(copies.runwayShareCopy('en-US').unavailable, /disabled pending commercial entitlement review/)
-assert.match(copies.runwayShareCopy('en-US').commercialStatus, /Muse does not send prompts/)
+assert.match(copies.runwayShareCopy('en-US').commercialStatus, /Tellumia does not send prompts/)
 console.log('PASS Runway UI reports the disabled state in every supported language without generation or fallback controls')

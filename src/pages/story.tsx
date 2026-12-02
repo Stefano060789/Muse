@@ -390,8 +390,8 @@ export default function StoryPage() {
     if (requestLock.current || preparation) return
     if (!hasExplicitConsent(aiConsent)) {
       setStoryError(permissions.accountId
-        ? 'Enable Muse AI processing in Settings before creating your story.'
-        : 'Create an account or sign in and enable Muse AI processing in Settings before creating your story.')
+        ? 'Enable Tellumia AI processing in Settings before creating your story.'
+        : 'Create an account or sign in and enable Tellumia AI processing in Settings before creating your story.')
       return
     }
     try { requireRomanceConfirmation(romance, romanceConfirmed) } catch (error) {
@@ -444,8 +444,8 @@ export default function StoryPage() {
     }
     if (!hasExplicitConsent(aiConsent)) {
       setStoryError(permissions.accountId
-        ? 'Enable Muse AI processing in Settings before creating the closing scene.'
-        : 'Sign in and enable Muse AI processing in Settings before creating the closing scene.')
+        ? 'Enable Tellumia AI processing in Settings before creating the closing scene.'
+        : 'Sign in and enable Tellumia AI processing in Settings before creating the closing scene.')
       return
     }
     requestLock.current = true
@@ -468,8 +468,8 @@ export default function StoryPage() {
     if (!story?.journey || story.journey.status !== 'concluded' || archiveReading || requestLock.current || preparation) return
     if (!hasExplicitConsent(chapterConsent)) {
       setStoryError(permissions.accountId
-        ? 'Enable Muse AI processing in Settings before starting another chapter.'
-        : 'Sign in and enable Muse AI processing in Settings before starting another chapter.')
+        ? 'Enable Tellumia AI processing in Settings before starting another chapter.'
+        : 'Sign in and enable Tellumia AI processing in Settings before starting another chapter.')
       return
     }
     try { requireRomanceConfirmation(story.romance, chapterRomanceConfirmed) } catch (error) {
@@ -543,8 +543,8 @@ export default function StoryPage() {
     }
     if (responseRequiresAi && !hasExplicitConsent(aiConsent)) {
       setStoryError(permissions.accountId
-        ? 'Enable Muse AI processing in Settings before sending your response.'
-        : 'Sign in and enable Muse AI processing in Settings before sending your response.')
+        ? 'Enable Tellumia AI processing in Settings before sending your response.'
+        : 'Sign in and enable Tellumia AI processing in Settings before sending your response.')
       return
     }
     const consentVersion = responseRequiresAi ? MUSE_AI_CONSENT_VERSION : undefined
@@ -682,10 +682,10 @@ export default function StoryPage() {
 
   return (
     <>
-      <Head><title>{story ? `Muse - ${story.title}` : `Muse - ${pageText('personalStoryTitle', interfaceLanguage)}`}</title><meta name="description" content={story ? story.title : pageText('personalStoryMoodSubtitle', interfaceLanguage)} /></Head>
+      <Head><title>{story ? `Tellumia - ${story.title}` : `Tellumia - ${pageText('personalStoryTitle', interfaceLanguage)}`}</title><meta name="description" content={story ? story.title : pageText('personalStoryMoodSubtitle', interfaceLanguage)} /></Head>
       <main className="atelier-page" lang={interfaceLanguage} dir={storyLanguage(interfaceLanguage).dir}>
         <div className="atelier-shell atelier-shell--narrow">
-          {!story && storyError ? <p role="alert" style={{ color: '#a14329', background: '#f9e7df', borderRadius: 10, padding: '0.8rem 1rem' }}>{storyError}{storyError.includes('Visit /billing') ? <> <Link href="/billing">See Muse Plus benefits and subscribe</Link>.</> : null}</p> : null}
+          {!story && storyError ? <p role="alert" style={{ color: '#a14329', background: '#f9e7df', borderRadius: 10, padding: '0.8rem 1rem' }}>{storyError}{storyError.includes('Visit /billing') ? <> <Link href="/billing">See Tellumia Plus benefits and subscribe</Link>.</> : null}</p> : null}
           {!story && reconciliationError ? <p role="alert">{reconciliationError}</p> : null}
           {storyNotice ? <p role="status">{storyNotice}</p> : null}
           {draftError ? <p role="alert">{draftError}</p> : null}
@@ -820,7 +820,7 @@ export default function StoryPage() {
                   </article>)
                   : <p>{recapCopy.noRecap}</p>}
               </section> : null}
-              {storyError ? <p ref={storyErrorRef} tabIndex={-1} role="alert" style={{ color: '#a14329', background: '#f9e7df', borderRadius: 10, padding: '0.8rem 1rem' }}>{storyError}{storyError.includes('Visit /billing') ? <> <Link href="/billing">See Muse Plus benefits and subscribe</Link>.</> : null}</p> : null}
+              {storyError ? <p ref={storyErrorRef} tabIndex={-1} role="alert" style={{ color: '#a14329', background: '#f9e7df', borderRadius: 10, padding: '0.8rem 1rem' }}>{storyError}{storyError.includes('Visit /billing') ? <> <Link href="/billing">See Tellumia Plus benefits and subscribe</Link>.</> : null}</p> : null}
               {reconciliationError ? <p role="alert" style={{ color: '#a14329', background: '#f9e7df', borderRadius: 10, padding: '0.8rem 1rem' }}>{reconciliationError}</p> : null}
               <div ref={modeControlRef} tabIndex={-1}>
                 <StoryModeControl mode={storyMode} onChange={changeStoryMode} copy={interfaceCopy} language={interfaceLanguage} direction={storyLanguage(interfaceLanguage).dir} />

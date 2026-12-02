@@ -47,7 +47,7 @@ export async function generateDailyMessage(params: GenerateParams) {
   const mood = params.moodHint || ''
   const cycle = params.cyclePhase || ''
   const prompt = [
-    `System: You are Muse, a short-form narrative companion. Produce one uplifting, non-medical, non-diagnostic message under 120 words.`,
+    `System: You are Tellumia, a short-form narrative companion. Produce one uplifting, non-medical, non-diagnostic message under 120 words.`,
     `Constraints: Avoid direct copyrighted quotes longer than two lines. Do not impersonate living public figures. Keep output under 120 words.`,
     `Voice archetype: ${voice}`,
     `User name: ${name}`,

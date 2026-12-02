@@ -132,7 +132,7 @@ export default function MyselfPage() {
 
   return (
     <>
-      <Head><title>{`Muse — ${text('myselfTitle', interfaceLanguage)}`}</title><meta name="description" content={text('myselfSubtitle', interfaceLanguage)} /></Head>
+      <Head><title>{`Tellumia — ${text('myselfTitle', interfaceLanguage)}`}</title><meta name="description" content={text('myselfSubtitle', interfaceLanguage)} /></Head>
       <main className="atelier-page" lang={interfaceLanguage} dir={direction}>
         <div className="atelier-shell atelier-shell--narrow">
           <h1 className="atelier-title">{text('myselfTitle', interfaceLanguage)}</h1>

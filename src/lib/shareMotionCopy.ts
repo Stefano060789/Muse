@@ -2,7 +2,7 @@ import type { StoryLanguageCode } from './storyLanguage'
 
 const english = {
   automatic: 'A highlight, ready for you.',
-  notice: 'Muse has selected a passage from your latest saved scene and matched the style to your story. Review it for personal details before sharing. Nothing is posted automatically.',
+  notice: 'Tellumia has selected a passage from your latest saved scene and matched the style to your story. Review it for personal details before sharing. Nothing is posted automatically.',
   customize: 'Customize this highlight',
   regenerate: 'Prepare a fresh highlight',
   animate: 'Create animated preview',
@@ -24,7 +24,7 @@ const copies: Record<StoryLanguageCode, Copy> = {
   'en-US': english,
   'it-IT': {
     automatic: 'Un momento speciale, pronto per te.',
-    notice: 'Muse ha scelto un passaggio dalla tua ultima scena salvata e uno stile abbinato alla storia. Controlla i dettagli personali prima di condividerlo. Non viene pubblicato nulla automaticamente.',
+    notice: 'Tellumia ha scelto un passaggio dalla tua ultima scena salvata e uno stile abbinato alla storia. Controlla i dettagli personali prima di condividerlo. Non viene pubblicato nulla automaticamente.',
     customize: 'Personalizza questo ricordo', regenerate: 'Prepara un nuovo ricordo',
     animate: 'Crea anteprima animata', creating: 'Creazione del video — tieni aperta questa scheda',
     cancel: 'Annulla', cancelled: 'Video annullato. La scheda è ancora qui.',
@@ -38,7 +38,7 @@ const copies: Record<StoryLanguageCode, Copy> = {
   },
   'es-ES': {
     automatic: 'Un momento especial, listo para ti.',
-    notice: 'Muse ha elegido un pasaje de tu última escena guardada y un estilo para tu historia. Revisa los datos personales antes de compartir. Nada se publica automáticamente.',
+    notice: 'Tellumia ha elegido un pasaje de tu última escena guardada y un estilo para tu historia. Revisa los datos personales antes de compartir. Nada se publica automáticamente.',
     customize: 'Personalizar este recuerdo', regenerate: 'Preparar un nuevo recuerdo',
     animate: 'Crear vista animada', creating: 'Creando el vídeo — mantén esta pestaña abierta',
     cancel: 'Cancelar', cancelled: 'Vídeo cancelado. Tu tarjeta sigue aquí.',
@@ -52,7 +52,7 @@ const copies: Record<StoryLanguageCode, Copy> = {
   },
   'zh-CN': {
     automatic: '已为你准备好精彩片刻。',
-    notice: 'Muse 已从最新保存的场景中选取片段，并搭配故事风格。分享前请检查个人信息。不会自动发布。',
+    notice: 'Tellumia 已从最新保存的场景中选取片段，并搭配故事风格。分享前请检查个人信息。不会自动发布。',
     customize: '自定义此片刻', regenerate: '重新准备片刻', animate: '生成动画预览',
     creating: '正在生成短片，请保持此标签页打开', cancel: '取消', cancelled: '短片已取消，卡片仍然保留。',
     download: '下载动画短片', share: '分享动画短片', ready: '分享前请播放下方短片。短片无音频。',
@@ -64,7 +64,7 @@ const copies: Record<StoryLanguageCode, Copy> = {
   },
   'hi-IN': {
     automatic: 'आपके लिए एक खास पल तैयार है।',
-    notice: 'Muse ने आपके नवीनतम सहेजे दृश्य से अंश और कहानी से मेल खाती शैली चुनी है। साझा करने से पहले निजी जानकारी जाँचें। कुछ भी अपने आप पोस्ट नहीं होता।',
+    notice: 'Tellumia ने आपके नवीनतम सहेजे दृश्य से अंश और कहानी से मेल खाती शैली चुनी है। साझा करने से पहले निजी जानकारी जाँचें। कुछ भी अपने आप पोस्ट नहीं होता।',
     customize: 'इस पल को बदलें', regenerate: 'नया पल तैयार करें', animate: 'एनिमेटेड पूर्वावलोकन बनाएँ',
     creating: 'क्लिप बन रही है — यह टैब खुला रखें', cancel: 'रद्द करें', cancelled: 'क्लिप रद्द हुई। आपका कार्ड सुरक्षित है।',
     download: 'एनिमेटेड क्लिप डाउनलोड करें', share: 'एनिमेटेड क्लिप साझा करें', ready: 'साझा करने से पहले नीचे क्लिप चलाएँ। इसमें आवाज़ नहीं है।',
@@ -76,7 +76,7 @@ const copies: Record<StoryLanguageCode, Copy> = {
   },
   'uk-UA': {
     automatic: 'Особлива мить уже готова.',
-    notice: 'Muse вибрав уривок з останньої збереженої сцени та стиль для історії. Перевірте особисті дані перед поширенням. Нічого не публікується автоматично.',
+    notice: 'Tellumia вибрав уривок з останньої збереженої сцени та стиль для історії. Перевірте особисті дані перед поширенням. Нічого не публікується автоматично.',
     customize: 'Налаштувати цю мить', regenerate: 'Підготувати нову мить', animate: 'Створити анімований перегляд',
     creating: 'Створення кліпу — тримайте вкладку відкритою', cancel: 'Скасувати', cancelled: 'Кліп скасовано. Картка збережена.',
     download: 'Завантажити анімований кліп', share: 'Поширити анімований кліп', ready: 'Перегляньте кліп перед поширенням. Він без звуку.',
@@ -88,7 +88,7 @@ const copies: Record<StoryLanguageCode, Copy> = {
   },
   'ar-SA': {
     automatic: 'لحظة مميزة جاهزة لك.',
-    notice: 'اختار Muse مقطعًا من أحدث مشهد محفوظ ونمطًا يناسب قصتك. راجع التفاصيل الشخصية قبل المشاركة. لا يُنشر أي شيء تلقائيًا.',
+    notice: 'اختار Tellumia مقطعًا من أحدث مشهد محفوظ ونمطًا يناسب قصتك. راجع التفاصيل الشخصية قبل المشاركة. لا يُنشر أي شيء تلقائيًا.',
     customize: 'تخصيص هذه اللحظة', regenerate: 'إعداد لحظة جديدة', animate: 'إنشاء معاينة متحركة',
     creating: 'جارٍ إنشاء المقطع — أبقِ علامة التبويب مفتوحة', cancel: 'إلغاء', cancelled: 'أُلغي المقطع. بطاقتك ما زالت هنا.',
     download: 'تنزيل المقطع المتحرك', share: 'مشاركة المقطع المتحرك', ready: 'شاهد المقطع أدناه قبل مشاركته. لا يحتوي على صوت.',

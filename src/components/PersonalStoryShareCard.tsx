@@ -276,7 +276,7 @@ export default function PersonalStoryShareCard({
     </button>
     {expanded ? <div className="share-studio">
       <header className="share-studio-intro">
-        <p className="atelier-eyebrow">Muse</p>
+        <p className="atelier-eyebrow">Tellumia</p>
         <h3>{studio.intro}</h3>
         <p>{studio.privacy}</p>
         <p className="share-studio-auto"><strong>{motion.automatic}</strong> {motion.notice}</p>

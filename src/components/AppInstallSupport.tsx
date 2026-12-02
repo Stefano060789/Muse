@@ -7,17 +7,23 @@ export default function AppInstallSupport() {
     if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator) || !window.isSecureContext) return
     let active = true
     void navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(() => {
-      if (active) setError('App installation support could not load. Muse still works in this browser; check your connection and reload to retry.')
+      if (active) setError('App installation support could not load. Tellumia still works in this browser; check your connection and reload to retry.')
     })
     return () => { active = false }
   }, [])
   return <>
     <Head>
       <link rel="manifest" href="/manifest.webmanifest" />
-      <link rel="apple-touch-icon" href="/icons/muse-180.png" />
-      <meta name="theme-color" content="#f7f3ed" />
+      <link rel="icon" href="/icons/tellumia.svg" type="image/svg+xml" />
+      <link rel="apple-touch-icon" href="/icons/tellumia-180.png" />
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&display=swap" rel="stylesheet" />
+      <title>Tellumia — Stories that bring light</title>
+      <meta name="description" content="Step into a story made for you. Tellumia turns memories, interests, and relationships into adventures to keep and share." />
+      <meta name="theme-color" content="#f5f0e4" />
       <meta name="apple-mobile-web-app-capable" content="yes" />
-      <meta name="apple-mobile-web-app-title" content="Muse" />
+      <meta name="apple-mobile-web-app-title" content="Tellumia" />
       <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     </Head>
     {error ? <p role="status" style={{ padding: '0.75rem 1.5rem', margin: 0, background: '#fffaf6', color: '#a14329' }}>{error}</p> : null}

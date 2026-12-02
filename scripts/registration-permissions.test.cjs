@@ -127,7 +127,7 @@ async function main() {
   nodes.find(node => node.type === 'input' && node.props.type === 'email').props.onChange({ target: { value: 'reader@example.com' } })
   nodes.find(node => node.type === 'input' && node.props.type === 'password').props.onChange({ target: { value: 'fixture-password' } })
   const checks = nodes.filter(node => node.type === 'input' && node.props.type === 'checkbox')
-  const services = checks.find(node => flatten(nodes.find(parent => parent.type === 'label' && flatten(parent).includes(node))).includes('I agree to Muse AI and audio processing for my stories.'))
+  const services = checks.find(node => flatten(nodes.find(parent => parent.type === 'label' && flatten(parent).includes(node))).includes('I agree to Tellumia AI and audio processing for my stories.'))
   assert.equal(services.props.checked, false)
   services.props.onChange({ target: { checked: true } })
   nodes = await render()

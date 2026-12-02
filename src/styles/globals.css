@@ -1,14 +1,14 @@
 :root {
-  --paper: #f3f0e8;
-  --ink: #293f59;
-  --plum: #875341;
-  --gold: #967542;
-  --muted: #596973;
-  --line: #ded8cb;
-  --surface: #fffefa;
-  --stone: #b8b2a5;
-  --serif: Georgia, 'Times New Roman', serif;
-  --sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --paper: #f5f0e4;
+  --ink: #263b32;
+  --plum: #a76f75;
+  --gold: #b18a51;
+  --muted: #5e6b61;
+  --line: #e0d5bf;
+  --surface: #fffdf8;
+  --stone: #b9ae9a;
+  --serif: 'Italiana', Georgia, 'Times New Roman', serif;
+  --sans: 'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -515,15 +515,15 @@ main button.muse-mood[aria-pressed="true"] { border-color: var(--ink); backgroun
 
 /* Carry the homepage's Renaissance palette and paper-like surfaces through every flow. */
 .muse-world {
-  --ink: #293f35;
-  --plum: #70566d;
-  --gold: #ac8450;
-  --muted: #59645c;
-  --line: #ded8cb;
-  --surface: #fffefa;
+  --ink: #263b32;
+  --plum: #a76f75;
+  --gold: #b18a51;
+  --muted: #5e6b61;
+  --line: #e0d5bf;
+  --surface: #fffdf8;
   background:
-    radial-gradient(ellipse at 5% 12%, #dce2cd80, transparent 42%),
-    radial-gradient(ellipse at 95% 65%, #e8d5ad60, transparent 38%),
+    radial-gradient(ellipse at 5% 12%, #dfe7d180, transparent 42%),
+    radial-gradient(ellipse at 95% 65%, #f0dfbf80, transparent 40%),
     var(--paper);
 }
 .muse-site-header { background: #f8f5edeb; border-bottom: 1px solid #ded8cb; }
@@ -945,17 +945,44 @@ main.atelier-page.atelier-home {
 @media (max-width: 700px) {
   .muse-site-header .atelier-header nav[data-open="true"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.25rem;
-    margin: 0.25rem 0 0.65rem;
+    gap: 0.35rem;
+    margin: 0.35rem 0 0.65rem;
     padding: 0.5rem;
-    border: 1px solid rgba(172, 132, 80, 0.55);
+    border: 1px solid rgba(172, 132, 80, 0.6);
     border-radius: 16px;
-    background: linear-gradient(145deg, rgba(255, 252, 243, 0.98), rgba(241, 233, 215, 0.96));
-    box-shadow: 0 12px 28px rgba(23, 37, 29, 0.14), inset 0 1px #fff;
+    background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.9), transparent 70%), linear-gradient(145deg, #fffdf6, #f0e7d5);
+    box-shadow: 0 10px 24px rgba(41, 63, 53, 0.12), inset 0 1px #fff;
   }
-  .muse-site-header .atelier-header nav a.muse-nav-link { min-height: 44px; gap: 0.35rem; padding: 0.35rem 0.45rem; font-size: 0.72rem; }
-  .muse-nav-icon { flex-basis: 24px; width: 24px; height: 24px; }
-  .muse-nav-icon svg { width: 14px; height: 14px; }
+  .muse-site-header .atelier-header nav a.muse-nav-link {
+    display: flex;
+    min-width: 0;
+    min-height: 62px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.4rem 0.2rem;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 0.67rem;
+    text-align: center;
+    transition: color 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+  .muse-site-header .atelier-header nav a.muse-nav-link:hover,
+  .muse-site-header .atelier-header nav a.muse-nav-link[aria-current="page"] {
+    border-color: rgba(172, 132, 80, 0.58);
+    background: linear-gradient(145deg, #fffdf6, #eee2c9);
+    box-shadow: 0 3px 10px rgba(41, 63, 53, 0.1), inset 0 1px #fff;
+    transform: translateY(-1px);
+  }
+  .muse-nav-label { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .muse-nav-icon { flex: 0 0 27px; width: 27px; height: 27px; transition: transform 180ms ease, box-shadow 180ms ease; }
+  .muse-nav-icon svg { width: 15px; height: 15px; }
+  .muse-nav-link:hover .muse-nav-icon,
+  .muse-nav-link[aria-current="page"] .muse-nav-icon { transform: scale(1.08) rotate(-4deg); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8), 0 4px 10px rgba(41, 63, 53, 0.2); }
+  .muse-nav-toggle { border-color: rgba(172, 132, 80, 0.55); background: linear-gradient(145deg, #fffdf6, #eee5d2); box-shadow: 0 2px 8px rgba(41, 63, 53, 0.1); transition: box-shadow 180ms ease, transform 180ms ease; }
+  .muse-nav-toggle:active { transform: scale(0.96); }
+  .muse-nav-toggle:focus-visible,
+  .muse-site-header .atelier-header nav a.muse-nav-link:focus-visible { outline: 2px solid #ac8450; outline-offset: 2px; }
   .muse-romance-panel { padding: 0.75rem; }
   .muse-romance-options__choices { gap: 0.5rem; }
   .muse-romance-choice__content { gap: 0.5rem; min-height: 72px; padding: 0.55rem; }
@@ -965,6 +992,160 @@ main.atelier-page.atelier-home {
 }
 @media (prefers-reduced-motion: reduce) {
   .muse-site-header .atelier-header nav a.muse-nav-link,
+  .muse-nav-icon,
+  .muse-nav-toggle,
   .muse-romance-choice__content { transition: none; }
+  .muse-nav-link:hover .muse-nav-icon,
+  .muse-nav-link[aria-current="page"] .muse-nav-icon,
   .muse-romance-choice:hover .muse-romance-choice__content { transform: none; }
+}
+
+:root {
+  --paper: #f5f0e4;
+  --ink: #263b32;
+  --plum: #a76f75;
+  --gold: #b18a51;
+  --muted: #5e6b61;
+  --line: #e0d5bf;
+  --surface: #fffdf8;
+  --stone: #b9ae9a;
+  --serif: 'Italiana', Georgia, 'Times New Roman', serif;
+  --sans: 'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body { background: var(--paper); color: var(--ink); }
+.muse-world {
+  --ink: #263b32;
+  --plum: #a76f75;
+  --gold: #b18a51;
+  --muted: #5e6b61;
+  --line: #e0d5bf;
+  --surface: #fffdf8;
+  background:
+    radial-gradient(ellipse at 5% 12%, #e5e9d980, transparent 44%),
+    radial-gradient(ellipse at 95% 65%, #f1e1c680, transparent 42%),
+    var(--paper);
+}
+.muse-world::after {
+  background-image:
+    radial-gradient(ellipse at 72% 24%, rgba(244, 215, 160, 0.18), transparent 46%),
+    linear-gradient(180deg, #f5f0e44d 0%, #f5f0e40a 34%, #263b321c 100%),
+    url('/illustrations/v0-renaissance-landscape.webp');
+}
+.muse-site-header {
+  background: rgba(250, 247, 239, 0.96);
+  border-bottom-color: #e0d5bf;
+  box-shadow: 0 5px 18px rgba(38, 59, 50, 0.035);
+}
+.muse-site-header .atelier-brand { gap: 0.62rem; }
+.atelier-brand { color: var(--ink); }
+.atelier-brand .tellumia-mark {
+  width: 38px;
+  height: 38px;
+  padding: 5px;
+  border: 1px solid #b18a51;
+  border-radius: 50%;
+  background: #263b32;
+  color: #fffaf0;
+}
+.tellumia-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: 'Italiana', Georgia, serif;
+  font-size: 1.82rem;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.tellumia-wordmark span:last-child { color: #a77a43; }
+.atelier-footer .atelier-brand { display: inline-flex; align-items: center; gap: 0.6rem; }
+.atelier-footer .tellumia-mark { width: 34px; height: 34px; padding: 4px; border: 1px solid #b18a51; border-radius: 50%; background: #263b32; }
+.atelier-footer .tellumia-wordmark { font-size: 1.65rem; }
+.muse-site-header .atelier-brand svg { background: #263b32; border-color: #b18a51; }
+.muse-site-header .atelier-header .muse-nav-begin,
+.atelier-button, main button.atelier-button, .muse-home-sample a {
+  background: #263b32;
+  border-color: #263b32;
+  color: #fffaf0;
+}
+.muse-site-header .atelier-header .muse-nav-begin:hover,
+.atelier-button:hover:not(:disabled), main button.atelier-button:hover:not(:disabled),
+.muse-home-sample a:hover { background: #344d40; border-color: #344d40; }
+.atelier-header .muse-nav-account { background: #e7ebdf; color: #536e61; }
+.atelier-header nav a[aria-current="page"] { color: #263b32; border-bottom-color: #b18a51; }
+main.atelier-page {
+  color: #263b32 !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, #e5e9d980, transparent 48%),
+    radial-gradient(ellipse at 0% 70%, #f0dfc64d, transparent 55%),
+    #f5f0e4 !important;
+}
+main.atelier-page :is(h1, h2, h3, .atelier-title) { color: #263b32; }
+main.atelier-page .atelier-eyebrow, main.atelier-page legend { color: #8f6266; }
+main.atelier-page :is(.atelier-card, .muse-collection-card, .story-reel-panel, .share-studio) {
+  border-color: #d8c9a9;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 100% 0%, #fff9e8b8, transparent 56%), linear-gradient(145deg, #fffdf8, #f3ecdf);
+  box-shadow: 0 12px 34px rgba(38, 59, 50, 0.07), inset 0 1px #fff;
+}
+main.atelier-page input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+main.atelier-page select, main.atelier-page textarea {
+  border-color: #c7bba5;
+  background: #fffdf8;
+  color: #263b32;
+}
+main.atelier-page :is(input, select, textarea):focus-visible { outline-color: #a76f75; border-color: #a76f75; }
+main.atelier-page button:not(.muse-nav-toggle):not(.atelier-button):not(.atelier-secondary):not([aria-pressed="true"]) {
+  border-color: #d1c3a8;
+  background: linear-gradient(145deg, #fffdf8, #f5efdf);
+  color: #263b32;
+}
+main.atelier-page .atelier-title { border-bottom-color: #c7ac76; }
+main.atelier-page:not(.atelier-home) .atelier-title::after { border-color: #b18a51; background: #f5f0e4; }
+main.atelier-page:not(.atelier-home) .muse-story-path h2 { color: #8f6266; }
+main.atelier-page:not(.atelier-home) button:not(.atelier-button):not(.atelier-secondary):not([aria-pressed="true"]) {
+  background: linear-gradient(145deg, #fffdf8, #f5efdf) !important;
+  color: #263b32 !important;
+}
+main.atelier-page:not(.atelier-home) a[style*="background"] {
+  border-color: #263b32 !important;
+  background: #263b32 !important;
+  color: #fffaf0 !important;
+}
+.atelier-footer {
+  border-top-color: #d8c9a9;
+  background: linear-gradient(180deg, #f0e9d9, #e9e1d0);
+  color: #58655b;
+}
+.muse-home-choice, .muse-home-choice--shared {
+  border-color: #ded2bd;
+  background: linear-gradient(145deg, #fffdf8, #f6f0e5);
+}
+.muse-home-choice--shared { border-color: #d6d9c9; background: linear-gradient(145deg, #f6f5eb, #e9ecdf); }
+.muse-home-choice:hover, .muse-home-choice:focus-visible { border-color: #b18a51; box-shadow: 0 12px 28px rgba(38, 59, 50, 0.1); }
+.muse-home-choice__number { color: #8f6266; background: #f4e5df; border-color: #d4bca4; }
+.muse-home-choice--shared .muse-home-choice__number { color: #536e61; background: #e5eadc; border-color: #c5cfb8; }
+.muse-home-return { background: linear-gradient(145deg, #f4f7ee, #e8eddf); border-inline-start-color: #b18a51; }
+.muse-home-sample a { box-shadow: 0 5px 14px rgba(38, 59, 50, 0.16); }
+.muse-romance-choice__content { border-color: #ddcdb4; background: linear-gradient(145deg, #fffdf8, #f4ecdf); }
+.muse-romance-choice[data-selected="true"] .muse-romance-choice__content { border-color: #b18a51; box-shadow: 0 0 0 2px rgba(177, 138, 81, 0.18), inset 0 1px #fff; }
+.muse-romance-choice__input:focus-visible + .muse-romance-choice__content { outline-color: #a76f75; }
+.muse-romance-choice__icon { color: #8f6266; background: linear-gradient(145deg, #fff0d2, #ead2cb); }
+.muse-nav-toggle { border-color: #d3c5aa; background: #fffaf0; }
+.muse-nav-toggle:focus-visible, .muse-site-header .atelier-header nav a.muse-nav-link:focus-visible { outline-color: #b18a51; }
+@media (max-width: 700px) {
+  .muse-site-header .atelier-header nav[data-open="true"] {
+    border-color: #d8c9a9;
+    background: linear-gradient(145deg, #fffdf8, #f1eadb);
+    box-shadow: 0 12px 28px rgba(38, 59, 50, 0.11), inset 0 1px #fff;
+  }
+  .muse-site-header .atelier-header nav a.muse-nav-link:hover,
+  .muse-site-header .atelier-header nav a.muse-nav-link[aria-current="page"] {
+    border-color: #d8c9a9;
+    background: linear-gradient(145deg, #fffdf8, #f0e7d3);
+  }
+}
+@media (max-width: 420px) {
+  .tellumia-wordmark { font-size: 1.58rem; }
+  .atelier-brand .tellumia-mark { width: 34px; height: 34px; }
 }

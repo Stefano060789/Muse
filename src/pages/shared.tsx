@@ -185,7 +185,7 @@ async function requestMedia(body: Record<string, unknown>): Promise<{ url: strin
   return { url: URL.createObjectURL(await response.blob()), blob: true }
 }
 
-// The account token is attached only to Muse's own upload route, never to storage hosts.
+// The account token is attached only to Tellumia's own upload route, never to storage hosts.
 async function putFile(target: UploadTarget, file: File, onProgress: (percent: number) => void): Promise<void> {
   const authorization = await accountAuthorization()
   return new Promise((resolve, reject) => {
@@ -777,7 +777,7 @@ export default function SharedStoryPage() {
         ...(romanceAccepted ? { romanceConfirmed: true } : {})
       })
       if ('romanceNotice' in result || 'requiresDisplayName' in result) {
-        throw new Error('Muse could not register this display name. Check it and try again.')
+        throw new Error('Tellumia could not register this display name. Check it and try again.')
       }
       applyRecipientPlayer(result.player, result.sessionToken, true)
       setSessionToken(result.sessionToken)
@@ -1395,15 +1395,15 @@ export default function SharedStoryPage() {
     <main className="atelier-page" lang={playToken ? activeReaderLanguage : interfaceLanguage}
       dir={playToken ? recipientLanguage.dir : STORY_LANGUAGES.find(option => option.code === interfaceLanguage)?.dir}>
       <Head>
-        <title>{`Muse - ${pageText('giftEyebrow', playToken ? recipientLanguage.code : interfaceLanguage)}`}</title>
-        <meta name="description" content="Give Muse your idea and personal clues. Create a mystery for someone else to solve." />
+        <title>{`Tellumia - ${pageText('giftEyebrow', playToken ? recipientLanguage.code : interfaceLanguage)}`}</title>
+        <meta name="description" content="Give Tellumia your idea and personal clues. Create a mystery for someone else to solve." />
         <meta name="referrer" content="no-referrer" />
         <meta name="robots" content="noindex, nofollow" />
       </Head>
       <SiteNavigation pathname="/shared" recipient={Boolean(playToken)} interfaceLanguage={interfaceLanguage} />
       <div style={{ maxWidth: 850, margin: '0 auto', padding: 'clamp(1rem, 4vw, 1.5rem)' }}>
-        {error || interaction.error || narrator.error ? <p role="alert" style={{ ...cardStyle, color: '#a14329' }}>{error || interaction.error || narrator.error}{(error || interaction.error || narrator.error).includes('Visit /billing') ? <> <Link href="/billing">See Muse Plus benefits and subscribe</Link>.</> : null}</p> : null}
-        {error.toLowerCase().includes('sign in') && playToken ? <p style={cardStyle}><Link href="/account">Sign in to Muse</Link>, then reopen this private story link to join the cooperative adventure.</p> : null}
+        {error || interaction.error || narrator.error ? <p role="alert" style={{ ...cardStyle, color: '#a14329' }}>{error || interaction.error || narrator.error}{(error || interaction.error || narrator.error).includes('Visit /billing') ? <> <Link href="/billing">See Tellumia Plus benefits and subscribe</Link>.</> : null}</p> : null}
+        {error.toLowerCase().includes('sign in') && playToken ? <p style={cardStyle}><Link href="/account">Sign in to Tellumia</Link>, then reopen this private story link to join the cooperative adventure.</p> : null}
         {cooperativeSyncError ? <p role="alert" style={cardStyle}>{cooperativeSyncError}</p> : null}
         {preferencesError ? <p role="alert" style={{ ...cardStyle, color: '#a14329' }}>{preferencesError}</p> : null}
         {notice ? <p role="status" style={cardStyle}>{notice}</p> : null}
@@ -1422,7 +1422,7 @@ export default function SharedStoryPage() {
             <h1>{romanceText.title(romanceNotice.romance)}</h1>
             {romanceDeclined ? <>
               <p role="status">{romanceText.declined}</p>
-              <Link href="/" style={{ color: 'inherit' }}>Muse</Link>
+              <Link href="/" style={{ color: 'inherit' }}>Tellumia</Link>
             </> : <>
               <p style={{ lineHeight: 1.8 }}>{romanceText.notice(romanceNotice.romance)}</p>
               <label style={{ display: 'block', lineHeight: 1.8, padding: '1rem 0' }}>
@@ -1438,7 +1438,7 @@ export default function SharedStoryPage() {
         ) : playToken && guestNameRequired ? (
           <section className="atelier-card" aria-label="Join cooperative story">
             <h1>Join this shared story</h1>
-            <p>You can join as a guest. Choose a display name so the group knows whose turn it is. Muse account members are identified by their profile name.</p>
+            <p>You can join as a guest. Choose a display name so the group knows whose turn it is. Tellumia account members are identified by their profile name.</p>
             <form onSubmit={event => void joinCooperativeAsGuest(event)}>
               <label htmlFor="cooperative-guest-name">Your display name
                 <input id="cooperative-guest-name" type="text" maxLength={40} required value={guestDisplayName} onChange={event => setGuestDisplayName(event.target.value)} style={fieldStyle} />
@@ -1479,7 +1479,7 @@ export default function SharedStoryPage() {
                 {busy && readerLanguage !== (player.language ?? 'en-US') && !activeReaderTranslation ? flow('translationWorking')
                   : readerLanguage !== (player.language ?? 'en-US') && !activeReaderTranslation ? flow('translateAndStart') : recipientText.openStory}
               </button>
-              {player.cooperative ? <p>Muse members use their profile name; guests can join with a display name.</p> : <p style={{ fontSize: '0.9rem' }}>{recipientText.noAccount}</p>}
+              {player.cooperative ? <p>Tellumia members use their profile name; guests can join with a display name.</p> : <p style={{ fontSize: '0.9rem' }}>{recipientText.noAccount}</p>}
             </article> : <>
             <h1 className="story-reading-title">{player.title}</h1>
             {player.cooperative ? <section className="atelier-card" aria-label="Cooperative story progress">
@@ -1490,7 +1490,7 @@ export default function SharedStoryPage() {
                 : `Waiting for ${player.cooperative.currentTurnName} to take or pass their turn.`}</p>
               <p>Participants: {player.cooperative.members.map(member => member.displayName).join(', ')}</p>
               {player.cooperative.isYourTurn && !player.solved && !player.skipped ? <button type="button" disabled={busy} onClick={() => void act('cooperative-pass')}>Pass my turn</button> : null}
-              <p className="atelier-note">Progress refreshes automatically while this story is open. Turns follow join order; Muse members use their profile name, and guests choose a display name.</p>
+              <p className="atelier-note">Progress refreshes automatically while this story is open. Turns follow join order; Tellumia members use their profile name, and guests choose a display name.</p>
             </section> : null}
             <StoryModeControl mode={storyMode} onChange={changeStoryMode} copy={recipientText} language={recipientLanguage.code} direction={recipientLanguage.dir} />
             {storyMode === 'listen' ? <>
@@ -1860,7 +1860,7 @@ export default function SharedStoryPage() {
             </details> : null}
             <details style={cardStyle}>
               <summary>Local testing: HTTPS tunnel</summary>
-              <p>Start the recipient gateway and Cloudflare Quick Tunnel, then paste its HTTPS address. Keep Muse running and this computer awake. Restarting changes the address; it is not saved. Use non-sensitive stories: traffic passes through Cloudflare.</p>
+              <p>Start the recipient gateway and Cloudflare Quick Tunnel, then paste its HTTPS address. Keep Tellumia running and this computer awake. Restarting changes the address; it is not saved. Use non-sensitive stories: traffic passes through Cloudflare.</p>
               <label>Temporary tunnel address<input type="url" value={tunnelAddress} placeholder="https://your-tunnel.trycloudflare.com" onChange={event => setTunnelAddress(event.target.value)} style={fieldStyle} /></label>
               <button style={{ ...buttonStyle, marginTop: '0.75rem' }} onClick={() => {
                 try {
@@ -2042,7 +2042,7 @@ export default function SharedStoryPage() {
                 <summary style={{ cursor: 'pointer', fontWeight: 700 }}>Personalize the gift story (optional)</summary>
                 {!brief.gift ? <p>Choose an occasion above to add a personal opening and optional replies.</p> : <>
                   <label htmlFor="gift-dedication" style={{ display: 'block', marginTop: '1rem', fontWeight: 700 }}>A personal note from you
-                    <textarea id="gift-dedication" value={brief.gift.dedication} maxLength={240} rows={3} style={fieldStyle} placeholder="I made this story with Muse so we can share an adventure and feel close, even from far away." disabled={busy} onChange={event => { updateBrief(current => ({ ...current, gift: { ...current.gift!, dedication: event.target.value } })); setAiConsent(false) }} />
+                    <textarea id="gift-dedication" value={brief.gift.dedication} maxLength={240} rows={3} style={fieldStyle} placeholder="I made this story with Tellumia so we can share an adventure and feel close, even from far away." disabled={busy} onChange={event => { updateBrief(current => ({ ...current, gift: { ...current.gift!, dedication: event.target.value } })); setAiConsent(false) }} />
                   </label>
                   <p>Shown on the cover before the story. Share why you made it or how you created it. Keep the answer and surprise private.</p>
                   <label style={{ display: 'block', padding: '0.75rem 0' }}><input type="checkbox" checked={brief.gift.allowReply} disabled={busy} onChange={event => { updateBrief(current => ({ ...current, gift: { ...current.gift!, allowReply: event.target.checked } })); setAiConsent(false) }} /> Let them send a private thank-you after the reveal</label>

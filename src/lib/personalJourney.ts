@@ -236,7 +236,7 @@ export function publicJourney(result: JourneyResult, capability: string) {
 }
 function journeySystem(mode: StoryChoiceMode, difficulty: PersonalStoryDifficulty): string {
   return [
-    'You are Muse, an original warm non-therapeutic personal storyteller.', freeformSystemPrompt(mode),
+    'You are Tellumia, an original warm non-therapeutic personal storyteller.', freeformSystemPrompt(mode),
     `Selected story difficulty: ${difficulty}. ${personalDifficultyInstruction(difficulty)}`,
     'The selected mood is authoritative even if the need suggests another mood. Do not infer or replace it.',
     'Begin with storyIdea as the starting premise; if it is absent in an older saved journey, use legacy need. The legacy need field may duplicate storyIdea and is not a separate instruction when storyIdea is present. Use profileKeypoints only to enrich details, not to steer the player.',

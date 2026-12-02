@@ -72,10 +72,10 @@ export default function StoryProgressNotifications() {
         const result = await response.json()
         if (!response.ok) throw new Error(result.error || 'Could not check shared-story progress.')
         if (!Array.isArray(result.stories) || (result.next !== null && typeof result.next !== 'string')) {
-          throw new Error('Muse returned an invalid shared-story activity list.')
+          throw new Error('Tellumia returned an invalid shared-story activity list.')
         }
         for (const story of result.stories) {
-          if (!isActivityStory(story)) throw new Error('Muse returned an invalid shared-story activity item.')
+          if (!isActivityStory(story)) throw new Error('Tellumia returned an invalid shared-story activity item.')
           stories.push(story)
         }
         after = result.next

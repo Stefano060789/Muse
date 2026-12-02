@@ -41,8 +41,8 @@ export default function CreatorDashboard() {
   }
   return <>
     <Head>
-      <title>Muse — Creator dashboard</title>
-      <meta name="description" content="Private dashboard for the Muse creator." />
+      <title>Tellumia — Creator dashboard</title>
+      <meta name="description" content="Private dashboard for the Tellumia creator." />
       <meta name="robots" content="noindex,nofollow" />
       <meta name="referrer" content="no-referrer" />
     </Head>
