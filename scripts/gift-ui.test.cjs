@@ -465,7 +465,7 @@ async function main() {
   await preferenceCreator.flush()
   assert.deepEqual(JSON.parse(preferenceValues.get('muse-preferences')), { language: 'ar-SA', duration: 20 })
   assert.ok(preferenceCreator.nodes().some(node => node.type === 'p' &&
-    label(node).includes('Shared Story is included in Muse Plus') &&
+    label(node).includes('Shared Story is included in Tellumia Plus') &&
     label(node).includes('120 AI interactions')),
   'Shared Story uses the package allowance')
   assert.equal(consent().props.checked, false, 'Changing remembered language or duration never preserves AI consent')
@@ -538,8 +538,8 @@ async function main() {
   creator.timers.at(-1)()
   assert.equal(gifts.loadGiftDraft(creator.browser.localStorage).brief.language, 'uk-UA',
     'A gift story can explicitly use Ukrainian regardless of the initial language preference')
-  assert.ok(creator.nodes().some(node => label(node).includes('Story language (independent of your Muse language)')))
-  assert.ok(creator.nodes().some(node => label(node).includes('It can differ from your Muse interface language')))
+  assert.ok(creator.nodes().some(node => label(node).includes('Story language (independent of your Tellumia language)')))
+  assert.ok(creator.nodes().some(node => label(node).includes('It can differ from your Tellumia interface language')))
   creator.nodes().find(node => node.type === '../components/RomanceOptions').props.onChange('spicy')
   await creator.flush()
   creator.timers.at(-1)()

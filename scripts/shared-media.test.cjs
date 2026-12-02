@@ -397,8 +397,8 @@ async function main() {
     assert.ok(calls.some(call => call.method === 'DELETE'))
     await assert.rejects(() => store.remove(['../../etc/passwd']), /Invalid private media reference/)
     bucketPublic = true
-    await assert.rejects(() => store.ready(), /keep the Muse media bucket private/)
-    await assert.rejects(() => store.createUpload({ object_key: key, mime: 'image/png' }), /keep the Muse media bucket private/)
+    await assert.rejects(() => store.ready(), /keep the Tellumia media bucket private/)
+    await assert.rejects(() => store.createUpload({ object_key: key, mime: 'image/png' }), /keep the Tellumia media bucket private/)
   })
 }
 

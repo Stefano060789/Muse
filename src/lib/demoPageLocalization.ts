@@ -78,14 +78,14 @@ const english: DemoLocalization = {
     message: 'The lanterns stay lit as you walk home. It was only a picnic, but it gave the two of you a little time that belonged to no one else.'
   },
   copy: {
-    title: 'Muse - Try a sample story',
-    description: 'Try an original, fictional Muse story. No account, AI generation or private recipient data.',
+    title: 'Tellumia - Try a sample story',
+    description: 'Try an original, fictional Tellumia story. No account, AI generation or private recipient data.',
     sampleNotice: 'A three-scene, handcrafted story with choices and a gentle ending. Fictional and free to try.',
     openingPrompt: 'A little adventure for you',
     openStory: 'Open sample story',
     durationNotice: 'About five minutes. Nothing plays automatically.',
     revealHeading: 'A little time together',
-    revealFor: 'Your own Muse story can include a private message, photo, video or voice recording.',
+    revealFor: 'Your own Tellumia story can include a private message, photo, video or voice recording.',
     yourChoices: 'Your choices',
     choiceEcho: 'You chose: {choice}',
     createGift: 'Make a story for someone',
@@ -113,7 +113,7 @@ const english: DemoLocalization = {
     incorrectAnswer: 'Not quite. Think of a meal shared outside. You can try again or open the sample reveal below.',
     hintPrompt: 'Need a little help?',
     showHint: 'Show a hint',
-    hint: 'The answer is a picnic. This sample is here to show how Muse works, not to test you.',
+    hint: 'The answer is a picnic. This sample is here to show how Tellumia works, not to test you.',
     revealButton: 'Finish story',
     privacyNotice: 'This demo makes no story-generation requests and saves no playthrough. Narration uses browser speech on your device; story text is not sent to a speech service.'
   },
@@ -148,14 +148,14 @@ const localizations: Record<StoryLanguageCode, DemoLocalization> = {
       message: 'Le lanterne restano accese mentre tornate a casa. È stato solo un picnic, ma vi ha regalato un po’ di tempo tutto vostro.'
     },
     copy: {
-      title: 'Muse - Prova una storia di esempio',
-      description: 'Prova una storia originale e immaginaria di Muse. Nessun account, nessuna generazione con IA e nessun dato privato del destinatario.',
+      title: 'Tellumia - Prova una storia di esempio',
+      description: 'Prova una storia originale e immaginaria di Tellumia. Nessun account, nessuna generazione con IA e nessun dato privato del destinatario.',
       sampleNotice: 'Una storia di tre scene, scritta a mano, con scelte e un finale delicato. Immaginaria e gratuita.',
       openingPrompt: 'Una piccola avventura per te',
       openStory: 'Apri la storia di esempio',
       durationNotice: 'Circa cinque minuti. Nulla si avvia automaticamente.',
       revealHeading: 'Un po’ di tempo insieme',
-      revealFor: 'La tua storia Muse può includere un messaggio privato, una foto, un video o una registrazione vocale.',
+      revealFor: 'La tua storia Tellumia può includere un messaggio privato, una foto, un video o una registrazione vocale.',
       yourChoices: 'Le tue scelte',
       choiceEcho: 'Hai scelto: {choice}',
       createGift: 'Crea una storia per qualcuno',
@@ -183,7 +183,7 @@ const localizations: Record<StoryLanguageCode, DemoLocalization> = {
       incorrectAnswer: 'Non proprio. Pensa a un pasto condiviso all’aperto. Puoi riprovare o aprire la rivelazione qui sotto.',
       hintPrompt: 'Ti serve un piccolo aiuto?',
       showHint: 'Mostra un indizio',
-      hint: 'La risposta è un picnic. Questo esempio mostra come funziona Muse: non è un test.',
+      hint: 'La risposta è un picnic. Questo esempio mostra come funziona Tellumia: non è un test.',
       revealButton: 'Concludi la storia',
       privacyNotice: 'Questa demo non invia richieste di generazione e non salva la partita. La lettura usa la voce del browser sul dispositivo; il testo della storia non viene inviato a un servizio di sintesi vocale.'
     }
@@ -215,14 +215,14 @@ const localizations: Record<StoryLanguageCode, DemoLocalization> = {
       message: 'Los faroles siguen encendidos mientras volvéis a casa. Solo fue un pícnic, pero os regaló un rato que os pertenecía por completo.'
     },
     copy: {
-      title: 'Muse - Prueba una historia de ejemplo',
-      description: 'Prueba una historia original y ficticia de Muse. Sin cuenta, generación con IA ni datos privados del destinatario.',
+      title: 'Tellumia - Prueba una historia de ejemplo',
+      description: 'Prueba una historia original y ficticia de Tellumia. Sin cuenta, generación con IA ni datos privados del destinatario.',
       sampleNotice: 'Una historia artesanal de tres escenas, con decisiones y un final tranquilo. Ficticia y gratuita.',
       openingPrompt: 'Una pequeña aventura para ti',
       openStory: 'Abrir la historia de ejemplo',
       durationNotice: 'Unos cinco minutos. No se reproduce nada automáticamente.',
       revealHeading: 'Un rato para compartir',
-      revealFor: 'Tu historia de Muse puede incluir un mensaje privado, una foto, un vídeo o una grabación de voz.',
+      revealFor: 'Tu historia de Tellumia puede incluir un mensaje privado, una foto, un vídeo o una grabación de voz.',
       yourChoices: 'Tus decisiones',
       choiceEcho: 'Elegiste: {choice}',
       createGift: 'Crear una historia para alguien',
@@ -250,7 +250,7 @@ const localizations: Record<StoryLanguageCode, DemoLocalization> = {
       incorrectAnswer: 'No exactamente. Piensa en una comida compartida al aire libre. Puedes volver a intentarlo o ver la revelación de abajo.',
       hintPrompt: '¿Necesitas una pequeña ayuda?',
       showHint: 'Mostrar una pista',
-      hint: 'La respuesta es un pícnic. Este ejemplo sirve para mostrar cómo funciona Muse, no para ponerte a prueba.',
+      hint: 'La respuesta es un pícnic. Este ejemplo sirve para mostrar cómo funciona Tellumia, no para ponerte a prueba.',
       revealButton: 'Terminar la historia',
       privacyNotice: 'Esta demo no envía solicitudes para generar historias ni guarda la partida. La narración usa la voz del navegador en tu dispositivo; el texto no se envía a un servicio de voz.'
     }
@@ -282,14 +282,14 @@ const localizations: Record<StoryLanguageCode, DemoLocalization> = {
       message: '回家的路上，灯笼仍亮着。这只是一场野餐，却给了你们一段只属于彼此的时光。'
     },
     copy: {
-      title: 'Muse - 试读故事示例',
-      description: '体验 Muse 原创虚构故事。无需账户，不会使用 AI 生成，也不会收集收礼人的私人信息。',
+      title: 'Tellumia - 试读故事示例',
+      description: '体验 Tellumia 原创虚构故事。无需账户，不会使用 AI 生成，也不会收集收礼人的私人信息。',
       sampleNotice: '这是一段手工创作的三幕故事，包含选择和温柔的结尾。内容虚构，可免费体验。',
       openingPrompt: '一场为你准备的小冒险',
       openStory: '打开故事示例',
       durationNotice: '大约五分钟。不会自动播放任何内容。',
       revealHeading: '共度一段时光',
-      revealFor: '你自己的 Muse 故事还可以包含私人留言、照片、视频或语音录音。',
+      revealFor: '你自己的 Tellumia 故事还可以包含私人留言、照片、视频或语音录音。',
       yourChoices: '你的选择',
       choiceEcho: '你选择了：{choice}',
       createGift: '为某人创作故事',
@@ -317,7 +317,7 @@ const localizations: Record<StoryLanguageCode, DemoLocalization> = {
       incorrectAnswer: '还不太对。想想在户外分享的一顿饭。你可以再试一次，也可以打开下方的故事揭晓。',
       hintPrompt: '需要一点提示吗？',
       showHint: '显示提示',
-      hint: '答案是野餐。这个示例是为了展示 Muse 的体验，不是考试。',
+      hint: '答案是野餐。这个示例是为了展示 Tellumia 的体验，不是考试。',
       revealButton: '结束故事',
       privacyNotice: '本演示不会发送故事生成请求，也不会保存游玩记录。朗读使用设备上的浏览器语音；故事文本不会发送到语音服务。'
     }
@@ -349,14 +349,14 @@ const localizations: Record<StoryLanguageCode, DemoLocalization> = {
       message: 'घर लौटते समय लालटेन जलती रहती हैं। यह बस एक पिकनिक थी, लेकिन इसने आपको साथ बिताने के लिए थोड़ा-सा समय दिया।'
     },
     copy: {
-      title: 'Muse - नमूना कहानी आज़माएँ',
-      description: 'Muse की एक मौलिक, काल्पनिक कहानी आज़माएँ। कोई खाता नहीं, AI से कहानी नहीं बनती और प्राप्तकर्ता का निजी डेटा नहीं लिया जाता।',
+      title: 'Tellumia - नमूना कहानी आज़माएँ',
+      description: 'Tellumia की एक मौलिक, काल्पनिक कहानी आज़माएँ। कोई खाता नहीं, AI से कहानी नहीं बनती और प्राप्तकर्ता का निजी डेटा नहीं लिया जाता।',
       sampleNotice: 'तीन दृश्यों की यह हाथ से लिखी कहानी विकल्पों और कोमल अंत के साथ आती है। काल्पनिक और मुफ़्त।',
       openingPrompt: 'आपके लिए एक छोटा रोमांच',
       openStory: 'नमूना कहानी खोलें',
       durationNotice: 'लगभग पाँच मिनट। कुछ भी अपने-आप नहीं चलता।',
       revealHeading: 'साथ बिताया थोड़ा समय',
-      revealFor: 'आपकी अपनी Muse कहानी में निजी संदेश, फ़ोटो, वीडियो या आवाज़ की रिकॉर्डिंग हो सकती है।',
+      revealFor: 'आपकी अपनी Tellumia कहानी में निजी संदेश, फ़ोटो, वीडियो या आवाज़ की रिकॉर्डिंग हो सकती है।',
       yourChoices: 'आपके विकल्प',
       choiceEcho: 'आपने चुना: {choice}',
       createGift: 'किसी के लिए कहानी बनाएँ',
@@ -384,7 +384,7 @@ const localizations: Record<StoryLanguageCode, DemoLocalization> = {
       incorrectAnswer: 'अभी नहीं। बाहर साथ बैठकर खाए जाने वाले भोजन के बारे में सोचें। फिर कोशिश करें या नीचे कहानी का अंत खोलें।',
       hintPrompt: 'थोड़ी मदद चाहिए?',
       showHint: 'संकेत दिखाएँ',
-      hint: 'जवाब पिकनिक है। यह नमूना Muse का तरीका दिखाने के लिए है, आपकी परीक्षा लेने के लिए नहीं।',
+      hint: 'जवाब पिकनिक है। यह नमूना Tellumia का तरीका दिखाने के लिए है, आपकी परीक्षा लेने के लिए नहीं।',
       revealButton: 'कहानी समाप्त करें',
       privacyNotice: 'यह डेमो कहानी बनाने का अनुरोध नहीं भेजता और आपकी प्रगति सहेजता नहीं है। आवाज़ आपके डिवाइस के ब्राउज़र से आती है; कहानी का पाठ किसी आवाज़ सेवा को नहीं भेजा जाता।'
     }
@@ -416,14 +416,14 @@ const localizations: Record<StoryLanguageCode, DemoLocalization> = {
       message: 'Ліхтарі ще світяться, коли ви йдете додому. Це був лише пікнік, але він подарував вам трохи часу тільки для вас.'
     },
     copy: {
-      title: 'Muse — Спробуйте історію',
-      description: 'Спробуйте оригінальну вигадану історію Muse. Без облікового запису, генерації ШІ та приватних даних отримувача.',
+      title: 'Tellumia — Спробуйте історію',
+      description: 'Спробуйте оригінальну вигадану історію Tellumia. Без облікового запису, генерації ШІ та приватних даних отримувача.',
       sampleNotice: 'Рукописна історія з трьох сцен, виборами та теплим завершенням. Вигадана й безкоштовна.',
       openingPrompt: 'Невелика пригода для вас',
       openStory: 'Відкрити приклад історії',
       durationNotice: 'Приблизно п’ять хвилин. Нічого не відтворюється автоматично.',
       revealHeading: 'Трохи часу разом',
-      revealFor: 'Ваша історія Muse може містити приватне повідомлення, фото, відео чи голосовий запис.',
+      revealFor: 'Ваша історія Tellumia може містити приватне повідомлення, фото, відео чи голосовий запис.',
       yourChoices: 'Ваші вибори',
       choiceEcho: 'Ви обрали: {choice}',
       createGift: 'Створити історію для когось',
@@ -451,7 +451,7 @@ const localizations: Record<StoryLanguageCode, DemoLocalization> = {
       incorrectAnswer: 'Не зовсім. Подумайте про їжу, якою діляться просто неба. Спробуйте ще раз або відкрийте розгадку нижче.',
       hintPrompt: 'Потрібна невелика підказка?',
       showHint: 'Показати підказку',
-      hint: 'Відповідь — пікнік. Цей приклад показує, як працює Muse, а не перевіряє вас.',
+      hint: 'Відповідь — пікнік. Цей приклад показує, як працює Tellumia, а не перевіряє вас.',
       revealButton: 'Завершити історію',
       privacyNotice: 'Ця демоверсія не надсилає запитів на створення історій і не зберігає проходження. Озвучення використовує браузер на пристрої; текст історії не надсилається до голосового сервісу.'
     }
@@ -483,14 +483,14 @@ const localizations: Record<StoryLanguageCode, DemoLocalization> = {
       message: 'تظل الفوانيس مضاءة وأنتما في طريق العودة. كانت مجرد نزهة، لكنها منحتكما بعض الوقت الذي يخصكما وحدكما.'
     },
     copy: {
-      title: 'Muse - جرّب قصة قصيرة',
-      description: 'جرّب قصة خيالية أصلية من Muse. بلا حساب أو إنشاء بالذكاء الاصطناعي أو بيانات خاصة بالمستلم.',
+      title: 'Tellumia - جرّب قصة قصيرة',
+      description: 'جرّب قصة خيالية أصلية من Tellumia. بلا حساب أو إنشاء بالذكاء الاصطناعي أو بيانات خاصة بالمستلم.',
       sampleNotice: 'قصة من ثلاثة مشاهد مكتوبة يدويًا، مع اختيارات ونهاية هادئة. خيالية ومجانية.',
       openingPrompt: 'مغامرة صغيرة من أجلك',
       openStory: 'افتح القصة التجريبية',
       durationNotice: 'نحو خمس دقائق. لا يبدأ أي شيء تلقائيًا.',
       revealHeading: 'قليل من الوقت معًا',
-      revealFor: 'يمكن أن تتضمن قصتك من Muse رسالة خاصة أو صورة أو فيديو أو تسجيلًا صوتيًا.',
+      revealFor: 'يمكن أن تتضمن قصتك من Tellumia رسالة خاصة أو صورة أو فيديو أو تسجيلًا صوتيًا.',
       yourChoices: 'اختياراتك',
       choiceEcho: 'اخترت: {choice}',
       createGift: 'أنشئ قصة لشخص ما',
@@ -518,7 +518,7 @@ const localizations: Record<StoryLanguageCode, DemoLocalization> = {
       incorrectAnswer: 'ليس تمامًا. فكّر في وجبة نتشاركها في الخارج. يمكنك المحاولة مجددًا أو فتح كشف القصة أدناه.',
       hintPrompt: 'هل تحتاج إلى مساعدة بسيطة؟',
       showHint: 'أظهر تلميحًا',
-      hint: 'الإجابة هي نزهة. هذا المثال ليوضح طريقة عمل Muse، وليس لاختبارك.',
+      hint: 'الإجابة هي نزهة. هذا المثال ليوضح طريقة عمل Tellumia، وليس لاختبارك.',
       revealButton: 'أنهِ القصة',
       privacyNotice: 'لا يرسل هذا العرض أي طلبات لإنشاء قصة ولا يحفظ تقدّمك. يستخدم السرد صوت المتصفح على جهازك؛ ولا يُرسل نص القصة إلى خدمة صوتية.'
     }

@@ -255,7 +255,7 @@ check('expired or missing-reveal stories cannot pass the pre-send readiness chec
   preview.render(props)
   assert.equal(ready, false)
 })
-check('manifest uses only generic launch URLs and valid original PNG icons', () => {
+check('manifest uses only generic launch URLs and valid Tellumia PNG icons', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'public', 'manifest.webmanifest')))
   assert.equal(manifest.start_url, '/')
   assert.equal(manifest.scope, '/')
@@ -401,14 +401,14 @@ async function installationChecks() {
     let prompted = 0, prevented = false
     listeners.get('beforeinstallprompt')({ preventDefault() { prevented = true }, async prompt() { prompted++ }, userChoice: Promise.resolve({ outcome: 'dismissed' }) })
     install.render()
-    await install.find('button', 'Install Muse').props.onClick()
+    await install.find('button', 'Install Tellumia').props.onClick()
     install.render()
     assert.equal(prompted, 1)
     assert.equal(prevented, true)
     assert.ok(install.nodes().some(node => node.props.role === 'status' && /cancelled/.test(text(node))))
     listeners.get('beforeinstallprompt')({ preventDefault() {}, async prompt() { throw new Error('No prompt') }, userChoice: Promise.resolve({ outcome: 'accepted' }) })
     install.render()
-    await install.find('button', 'Install Muse').props.onClick()
+    await install.find('button', 'Install Tellumia').props.onClick()
     install.render()
     assert.ok(install.nodes().some(node => node.props.role === 'status' && /could not open/.test(text(node))))
     navigator.userAgent = 'iPhone'

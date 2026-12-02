@@ -81,7 +81,7 @@ export default function MyStoriesPage() {
     }
   }
   return <>
-    <Head><title>{`Muse - ${text('myStoriesTitle', interfaceLanguage)}`}</title><meta name="description" content={text('myStoriesSubtitle', interfaceLanguage)} /></Head>
+    <Head><title>{`Tellumia - ${text('myStoriesTitle', interfaceLanguage)}`}</title><meta name="description" content={text('myStoriesSubtitle', interfaceLanguage)} /></Head>
     <main className="atelier-page muse-collection-page" lang={interfaceLanguage}>
       <div className="atelier-shell atelier-shell--narrow">
         <h1 className="atelier-title">{text('myStoriesTitle', interfaceLanguage)}</h1>

@@ -86,7 +86,7 @@ async function main() {
   assert.ok(!share.nodes().some(node => node.type === 'a' && node.props.href === props.recipientUrl), 'Preview does not navigate to the progress-recording recipient route')
   await share.button('Share with another app').props.onClick()
   share.render()
-  assert.deepEqual(calls[0], { title: 'A Muse story for you', text: props.shareText, url: props.recipientUrl })
+  assert.deepEqual(calls[0], { title: 'A Tellumia story for you', text: props.shareText, url: props.recipientUrl })
   assert.equal(shareStarts, 1)
   assert.ok(share.nodes().some(node => node.props.role === 'status' && label(node).includes('handed to your device')))
   await share.button('Copy recipient link').props.onClick()

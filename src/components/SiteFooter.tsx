@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { getPublicContactConfig } from '../lib/legalContact'
 import { useInterfaceLanguage } from '../lib/interfaceLanguage'
 import { publicNavigationCopy } from '../lib/publicNavigationCopy'
+import TellumiaBrand from './TellumiaBrand'
 
 const linkStyle = { color: 'inherit' }
 
@@ -15,7 +16,7 @@ export default function SiteFooter() {
   return (
     <footer className="atelier-footer">
       <div>
-        <span className="atelier-brand">Muse</span>
+        <span className="atelier-brand" aria-label="Tellumia"><TellumiaBrand /></span>
         <nav aria-label={copy.navigation}>
           <Link href="/demo" style={linkStyle}>{copy.sample}</Link>
           <Link href="/billing" style={linkStyle}>{copy.plans}</Link>

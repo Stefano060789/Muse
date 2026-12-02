@@ -52,7 +52,7 @@ export default function ShareGiftStory({
     onShareStart?.()
     setSharing(true)
     try {
-      await navigator.share({ title: 'A Muse story for you', text: shareText, url: recipientUrl })
+      await navigator.share({ title: 'A Tellumia story for you', text: shareText, url: recipientUrl })
       setFeedback('Link handed to your device sharing app. Delivery is handled by that app.')
     } catch (error) {
       setFeedback(error instanceof Error && error.name === 'AbortError'

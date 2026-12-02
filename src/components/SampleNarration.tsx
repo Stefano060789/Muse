@@ -38,6 +38,6 @@ function RecordedSampleNarration({ src, label }: { src: string; label: string })
     <audio ref={audioRef} src={src} controls preload="none" aria-label={label}
       onError={() => setFailed(true)} onLoadedMetadata={() => setFailed(false)}
       style={{ display: 'block', width: '100%', maxWidth: '100%' }} />
-    {failed ? <p role="alert">The sample recording could not be played. Reload the page to retry, or keep reading. Muse has not switched to a device voice.</p> : null}
+    {failed ? <p role="alert">The sample recording could not be played. Reload the page to retry, or keep reading. Tellumia has not switched to a device voice.</p> : null}
   </section>
 }

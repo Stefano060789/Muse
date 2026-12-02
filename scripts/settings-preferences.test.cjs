@@ -47,7 +47,7 @@ assert.equal(interfaceLanguage.interfaceText('navSettings', 'it-IT'), 'Impostazi
 interfaceLanguage.saveInterfaceLanguage('ar-SA')
 assert.equal(interfaceLanguage.loadInterfaceLanguage(), 'ar-SA')
 assert.deepEqual(events, [interfaceLanguage.INTERFACE_LANGUAGE_CHANGE_EVENT])
-assert.throws(() => interfaceLanguage.saveInterfaceLanguage('fr-FR'), /supported Muse interface language/)
+assert.throws(() => interfaceLanguage.saveInterfaceLanguage('fr-FR'), /supported Tellumia interface language/)
 for (const language of ['en-US', 'it-IT', 'es-ES', 'zh-CN', 'hi-IN', 'uk-UA', 'ar-SA']) {
   assert.ok(interfacePages.interfacePageText('myselfTitle', language))
   assert.ok(interfacePages.interfacePageText('archiveTitle', language))

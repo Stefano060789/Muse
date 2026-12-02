@@ -56,7 +56,7 @@ class ClientErrorBoundary extends Component<{ children: ReactNode }, ErrorBounda
           {this.state.reportStatus === 'failed' ? (
             <button type="button" onClick={() => void this.reportFailure()}>Try sending the report again</button>
           ) : null}
-          <p>When ready, use your browser&apos;s reload control to try the page again. Muse will not reload automatically.</p>
+          <p>When ready, use your browser&apos;s reload control to try the page again. Tellumia will not reload automatically.</p>
         </main>
       )
     }

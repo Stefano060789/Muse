@@ -65,7 +65,7 @@ export default function Home() {
 
   return <>
     <Head>
-      <title>{`Muse - ${interfaceText('homeTitle', language)}`}</title>
+      <title>{`Tellumia — ${interfaceText('homeTitle', language)}`}</title>
     </Head>
     <main className="atelier-page atelier-home" lang={language} dir={direction}>
       <div className="atelier-shell">

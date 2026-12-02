@@ -75,7 +75,7 @@ function drawEndCard(context: CanvasRenderingContext2D, theme: StoryReelTheme, s
   context.fill()
   context.fillStyle = color.ink
   context.font = '700 78px Georgia, serif'
-  context.fillText('Made with Muse', 72, 760)
+  context.fillText('Made with Tellumia', 72, 760)
   context.font = '400 38px Arial, sans-serif'
   context.fillText(shareUrl, 72, 860)
   if (attribution) {

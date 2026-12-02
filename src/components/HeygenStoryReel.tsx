@@ -311,8 +311,8 @@ export default function HeygenStoryReel({ story, interfaceLanguage, canCreate }:
                 }} />
             </label>)}
           <p>{italian
-            ? 'Le foto vengono ridimensionate nel browser e inviate a HeyGen solo per creare il video; Muse non le salva. HeyGen crea URL pubblici: chi li conosce potrebbe vedere le foto. Cerchiamo di eliminare le copie dopo la generazione; errori possono richiedere un intervento manuale. Usa solo foto per cui hai il permesso delle persone ritratte.'
-            : 'Photos are resized in your browser and sent to HeyGen only to create the video; Muse does not save them. HeyGen creates public URLs: anyone with a URL may see the photo. We attempt to delete provider copies after generation; failures may require manual intervention. Only use photos you have permission to share, including permission from people pictured.'}</p>
+            ? 'Le foto vengono ridimensionate nel browser e inviate a HeyGen solo per creare il video; Tellumia non le salva. HeyGen crea URL pubblici: chi li conosce potrebbe vedere le foto. Cerchiamo di eliminare le copie dopo la generazione; errori possono richiedere un intervento manuale. Usa solo foto per cui hai il permesso delle persone ritratte.'
+            : 'Photos are resized in your browser and sent to HeyGen only to create the video; Tellumia does not save them. HeyGen creates public URLs: anyone with a URL may see the photo. We attempt to delete provider copies after generation; failures may require manual intervention. Only use photos you have permission to share, including permission from people pictured.'}</p>
         </> : null}
         {duration === 15 && photoFiles.length > 0 && referenceReservation !== null ? <p>{italian
           ? `La prenotazione stimata è $${(referenceReservation / 100).toFixed(2)}; tasse escluse. Il costo effettivo può variare.`

@@ -37,9 +37,9 @@ export default function OperationsPage() {
     } finally { setLoading(false) }
   }
   return <>
-    <Head><title>Muse — Operations</title><meta name="robots" content="noindex,nofollow" /><meta name="referrer" content="no-referrer" /></Head>
+    <Head><title>Tellumia — Operations</title><meta name="robots" content="noindex,nofollow" /><meta name="referrer" content="no-referrer" /></Head>
     <main style={{ maxWidth: 850, margin: '0 auto', padding: '1.5rem', fontFamily: 'Georgia, serif', overflowWrap: 'anywhere' }}>
-      <Link href="/">Muse</Link>
+      <Link href="/">Tellumia</Link>
       <h1>Private operations</h1>
       <label>Operations access code <input type="password" autoComplete="off" maxLength={512} value={code} onChange={e=>setCode(e.target.value)} /></label>
       <p>Code stays in page memory. Nothing below contains story text or private links.</p>

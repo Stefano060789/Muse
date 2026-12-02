@@ -289,7 +289,7 @@ const adventureEnglish = {
   retrySubmission: 'Retry same submission / check status',
   actionLimit: 'Action limit reached. Use hints or try the final answer. You can still listen.',
   actionCost: 'Each action uses one attempt, even if it fails. Guesses, hints and browser audio use none.',
-  actionConsent: 'I understand this action is sent to Muse’s configured AI provider to generate the next turn, and the shared story is kept on Muse’s server until deleted, with no automatic expiry.',
+  actionConsent: 'I understand this action is sent to Tellumia’s configured AI provider to generate the next turn, and the shared story is kept on Tellumia’s server until deleted, with no automatic expiry.',
   loadingStory: 'Opening your private story…', working: 'Working…', noHints: 'The sender has not added any hints.',
   allHints: 'All available hints have been revealed.', hintHelp: 'Hints use no guesses and do not advance the story.',
   reviewAnswer: 'Review before sending. Up to 30 guesses.', dictateAnswer: 'Dictate your answer',
@@ -300,7 +300,7 @@ const adventureEnglish = {
   voiceError: 'The voice message could not play. Reload it or try your device browser.',
   settingsDisclosure: 'Optional settings and privacy information are currently shown in English.',
   actionsLeft: 'Actions left', sharedBudget: 'Shared AI budget',
-  helpContact: 'Revisit earlier clues or contact the sender using the conversation where they sent your link. Muse does not send messages to the sender.'
+  helpContact: 'Revisit earlier clues or contact the sender using the conversation where they sent your link. Tellumia does not send messages to the sender.'
 }
 type AdventureLabels = { [Key in keyof typeof adventureEnglish]: string }
 const adventureCopies: Record<StoryLanguageCode, AdventureLabels> = {
@@ -311,7 +311,7 @@ const adventureCopies: Record<StoryLanguageCode, AdventureLabels> = {
     pendingAction: '正在处理。断线的尝试将在90秒内过期，且不退还机会。', retrySubmission: '重试同一次提交／查看状态',
     actionLimit: '行动次数已用完。请使用提示或尝试最终答案。你仍然可以聆听。',
     actionCost: '每次行动都会使用一次机会，即使失败也是如此。猜答案、提示和浏览器语音不使用机会。',
-    actionConsent: '我理解此行动将发送给Muse配置的AI提供商以生成下一幕，共享故事将保存在Muse服务器上，直到被删除，不会自动过期。',
+    actionConsent: '我理解此行动将发送给Tellumia配置的AI提供商以生成下一幕，共享故事将保存在Tellumia服务器上，直到被删除，不会自动过期。',
     loadingStory: '正在打开你的私人故事…', working: '正在处理…', noHints: '发送者尚未添加提示。',
     allHints: '所有可用提示均已显示。', hintHelp: '提示不占用猜测次数，也不会推进故事。',
     reviewAnswer: '发送前请检查。最多可猜30次。', dictateAnswer: '口述答案', stopDictation: '停止听写', finishingDictation: '正在完成听写…',
@@ -320,7 +320,7 @@ const adventureCopies: Record<StoryLanguageCode, AdventureLabels> = {
     actionError: '此次尝试未能完成。再次提交前请刷新进度；系统不会自动重试。',
     voiceError: '语音留言无法播放。请重新加载或尝试使用设备浏览器。',
     settingsDisclosure: '可选设置和隐私信息目前以英语显示。', actionsLeft: '剩余行动', sharedBudget: '共享AI额度',
-    helpContact: '请回顾之前的线索，或通过发送链接的对话联系发送者。Muse不会向发送者发送消息。'
+    helpContact: '请回顾之前的线索，或通过发送链接的对话联系发送者。Tellumia不会向发送者发送消息。'
   },
   'hi-IN': {
     adventureContinues: 'आपका रोमांच जारी है', yourJourney: 'आपकी यात्रा', playAdventure: 'रोमांच की कहानी सुनें',
@@ -329,7 +329,7 @@ const adventureCopies: Record<StoryLanguageCode, AdventureLabels> = {
     retrySubmission: 'वही प्रयास फिर भेजें / स्थिति देखें',
     actionLimit: 'कदमों की सीमा पूरी हो गई। संकेत लें या अंतिम उत्तर दें। आप अब भी सुन सकते हैं।',
     actionCost: 'हर कदम पर एक अवसर लगता है, असफल होने पर भी। उत्तर, संकेत और ब्राउज़र की आवाज़ पर अवसर नहीं लगता।',
-    actionConsent: 'मैं समझता/समझती हूँ कि अगला भाग बनाने के लिए यह कदम Muse के चुने हुए AI प्रदाता को भेजा जाएगा और साझा कहानी हटाए जाने तक Muse के सर्वर पर रखी जाएगी, बिना अपने आप समाप्त हुए।',
+    actionConsent: 'मैं समझता/समझती हूँ कि अगला भाग बनाने के लिए यह कदम Tellumia के चुने हुए AI प्रदाता को भेजा जाएगा और साझा कहानी हटाए जाने तक Tellumia के सर्वर पर रखी जाएगी, बिना अपने आप समाप्त हुए।',
     loadingStory: 'आपकी निजी कहानी खुल रही है…', working: 'काम जारी है…', noHints: 'भेजने वाले ने कोई संकेत नहीं जोड़ा है।',
     allHints: 'सभी उपलब्ध संकेत दिखा दिए गए हैं।', hintHelp: 'संकेत लेने से उत्तर के प्रयास कम नहीं होते और कहानी आगे नहीं बढ़ती।',
     reviewAnswer: 'भेजने से पहले जाँच लें। अधिकतम 30 उत्तर आज़मा सकते हैं।', dictateAnswer: 'अपना उत्तर बोलें',
@@ -340,7 +340,7 @@ const adventureCopies: Record<StoryLanguageCode, AdventureLabels> = {
     voiceError: 'आवाज़ वाला संदेश नहीं चल सका। फिर लोड करें या उपकरण के ब्राउज़र में कोशिश करें।',
     settingsDisclosure: 'वैकल्पिक सेटिंग और गोपनीयता जानकारी अभी अंग्रेज़ी में दिखाई जाती है।',
     actionsLeft: 'बाकी कदम', sharedBudget: 'साझा AI सीमा',
-    helpContact: 'पिछले सुराग देखें या उसी बातचीत में भेजने वाले से संपर्क करें जिसमें लिंक मिला था। Muse भेजने वाले को संदेश नहीं भेजता।'
+    helpContact: 'पिछले सुराग देखें या उसी बातचीत में भेजने वाले से संपर्क करें जिसमें लिंक मिला था। Tellumia भेजने वाले को संदेश नहीं भेजता।'
   },
   'es-ES': {
     adventureContinues: 'Tu aventura continúa', yourJourney: 'Tu viaje', playAdventure: 'Escuchar la aventura',
@@ -349,7 +349,7 @@ const adventureCopies: Record<StoryLanguageCode, AdventureLabels> = {
     retrySubmission: 'Reenviar el mismo intento / consultar estado',
     actionLimit: 'Se ha alcanzado el límite de acciones. Usa pistas o prueba la respuesta final. Puedes seguir escuchando.',
     actionCost: 'Cada acción usa un intento, aunque falle. Las respuestas, pistas y el audio del navegador no usan ninguno.',
-    actionConsent: 'Entiendo que esta acción se envía al proveedor de IA configurado por Muse para generar el siguiente turno, y que la historia compartida se guarda en el servidor de Muse hasta que se elimine, sin caducidad automática.',
+    actionConsent: 'Entiendo que esta acción se envía al proveedor de IA configurado por Tellumia para generar el siguiente turno, y que la historia compartida se guarda en el servidor de Tellumia hasta que se elimine, sin caducidad automática.',
     loadingStory: 'Abriendo tu historia privada…', working: 'Procesando…', noHints: 'La persona que te la envió no ha añadido pistas.',
     allHints: 'Ya se han mostrado todas las pistas disponibles.', hintHelp: 'Las pistas no consumen respuestas ni hacen avanzar la historia.',
     reviewAnswer: 'Revisa antes de enviar. Hasta 30 respuestas.', dictateAnswer: 'Dictar tu respuesta',
@@ -360,7 +360,7 @@ const adventureCopies: Record<StoryLanguageCode, AdventureLabels> = {
     voiceError: 'No se pudo reproducir el mensaje de voz. Vuelve a cargarlo o prueba el navegador de tu dispositivo.',
     settingsDisclosure: 'Los ajustes opcionales y la información de privacidad se muestran actualmente en inglés.',
     actionsLeft: 'Acciones restantes', sharedBudget: 'Presupuesto compartido de IA',
-    helpContact: 'Revisa las pistas anteriores o contacta con quien te envió el enlace en la misma conversación. Muse no envía mensajes al remitente.'
+    helpContact: 'Revisa las pistas anteriores o contacta con quien te envió el enlace en la misma conversación. Tellumia no envía mensajes al remitente.'
   },
   'it-IT': {
     adventureContinues: 'La tua avventura continua', yourJourney: 'Il tuo viaggio', playAdventure: 'Ascolta l’avventura',
@@ -369,7 +369,7 @@ const adventureCopies: Record<StoryLanguageCode, AdventureLabels> = {
     retrySubmission: 'Riprova lo stesso invio / controlla lo stato',
     actionLimit: 'Hai raggiunto il limite di azioni. Chiedi indizi o prova la risposta finale. Puoi comunque ascoltare.',
     actionCost: 'Ogni azione usa un tentativo, anche se non riesce. Risposte, indizi e audio del browser non ne usano.',
-    actionConsent: 'Capisco che questa azione viene inviata al provider AI configurato da Muse per generare il turno successivo e che la storia condivisa resta sul server di Muse finché non viene eliminata, senza scadenza automatica.',
+    actionConsent: 'Capisco che questa azione viene inviata al provider AI configurato da Tellumia per generare il turno successivo e che la storia condivisa resta sul server di Tellumia finché non viene eliminata, senza scadenza automatica.',
     loadingStory: 'Apertura della tua storia privata…', working: 'Elaborazione…', noHints: 'Il mittente non ha aggiunto indizi.',
     allHints: 'Sono stati mostrati tutti gli indizi disponibili.', hintHelp: 'Gli indizi non consumano tentativi e non fanno avanzare la storia.',
     reviewAnswer: 'Controlla prima di inviare. Fino a 30 risposte.', dictateAnswer: 'Detta la risposta', stopDictation: 'Ferma dettatura',
@@ -380,7 +380,7 @@ const adventureCopies: Record<StoryLanguageCode, AdventureLabels> = {
     voiceError: 'Impossibile riprodurre il messaggio vocale. Ricaricalo o prova il browser del dispositivo.',
     settingsDisclosure: 'Le impostazioni facoltative e le informazioni sulla privacy sono attualmente in inglese.',
     actionsLeft: 'Azioni rimaste', sharedBudget: 'Budget AI condiviso',
-    helpContact: 'Rileggi gli indizi precedenti o contatta il mittente nella conversazione in cui ha inviato il link. Muse non invia messaggi al mittente.'
+    helpContact: 'Rileggi gli indizi precedenti o contatta il mittente nella conversazione in cui ha inviato il link. Tellumia non invia messaggi al mittente.'
   },
   'uk-UA': {
     adventureContinues: 'Пригода триває', yourJourney: 'Твоя подорож', playAdventure: 'Слухати пригоду',
@@ -389,7 +389,7 @@ const adventureCopies: Record<StoryLanguageCode, AdventureLabels> = {
     retrySubmission: 'Повторити ту саму дію / перевірити стан',
     actionLimit: 'Досягнуто ліміту дій. Скористайся підказками або спробуй остаточну відповідь. Слухати все ще можна.',
     actionCost: 'Кожна дія використовує одну спробу, навіть якщо не вдається. Відповіді, підказки й аудіо браузера спроб не використовують.',
-    actionConsent: 'Я розумію, що цю дію буде надіслано налаштованому в Muse постачальнику ШІ для створення наступного ходу, а спільна історія зберігатиметься на сервері Muse до видалення без автоматичного завершення строку зберігання.',
+    actionConsent: 'Я розумію, що цю дію буде надіслано налаштованому в Tellumia постачальнику ШІ для створення наступного ходу, а спільна історія зберігатиметься на сервері Tellumia до видалення без автоматичного завершення строку зберігання.',
     loadingStory: 'Відкриваємо приватну історію…', working: 'Обробка…', noHints: 'Відправник не додав підказок.',
     allHints: 'Усі доступні підказки вже відкрито.', hintHelp: 'Підказки не витрачають спроб і не просувають історію.',
     reviewAnswer: 'Перевір перед надсиланням. До 30 відповідей.', dictateAnswer: 'Продиктувати відповідь', stopDictation: 'Зупинити диктування',
@@ -400,7 +400,7 @@ const adventureCopies: Record<StoryLanguageCode, AdventureLabels> = {
     voiceError: 'Не вдалося відтворити голосове повідомлення. Завантаж його ще раз або спробуй браузер на пристрої.',
     settingsDisclosure: 'Додаткові налаштування та інформація про приватність наразі показуються англійською.',
     actionsLeft: 'Залишилося дій', sharedBudget: 'Спільний ліміт ШІ',
-    helpContact: 'Переглянь попередні підказки або зв’яжися з відправником у розмові, де отримав посилання. Muse не надсилає повідомлень відправнику.'
+    helpContact: 'Переглянь попередні підказки або зв’яжися з відправником у розмові, де отримав посилання. Tellumia не надсилає повідомлень відправнику.'
   },
   'ar-SA': {
     adventureContinues: 'مغامرتك مستمرة', yourJourney: 'رحلتك', playAdventure: 'استمع إلى المغامرة',
@@ -409,7 +409,7 @@ const adventureCopies: Record<StoryLanguageCode, AdventureLabels> = {
     retrySubmission: 'أعد إرسال نفس المحاولة / تحقق من الحالة',
     actionLimit: 'بلغت حد الخطوات. استخدم التلميحات أو جرّب الإجابة النهائية. لا يزال بإمكانك الاستماع.',
     actionCost: 'تستخدم كل خطوة محاولة واحدة حتى إن فشلت. الإجابات والتلميحات وصوت المتصفح لا تستخدم محاولات.',
-    actionConsent: 'أفهم أن هذه الخطوة تُرسل إلى مزود الذكاء الاصطناعي الذي يضبطه Muse لإنشاء الدور التالي، وأن القصة المشتركة تُحفظ على خادم Muse حتى حذفها، دون انتهاء صلاحية تلقائي.',
+    actionConsent: 'أفهم أن هذه الخطوة تُرسل إلى مزود الذكاء الاصطناعي الذي يضبطه Tellumia لإنشاء الدور التالي، وأن القصة المشتركة تُحفظ على خادم Tellumia حتى حذفها، دون انتهاء صلاحية تلقائي.',
     loadingStory: 'جارٍ فتح قصتك الخاصة…', working: 'جارٍ العمل…', noHints: 'لم يضف المرسل أي تلميحات.',
     allHints: 'تم عرض جميع التلميحات المتاحة.', hintHelp: 'لا تستهلك التلميحات محاولات الإجابة ولا تقدم القصة.',
     reviewAnswer: 'راجع قبل الإرسال. حتى 30 محاولة إجابة.', dictateAnswer: 'أملِ إجابتك', stopDictation: 'أوقف الإملاء',
@@ -420,11 +420,11 @@ const adventureCopies: Record<StoryLanguageCode, AdventureLabels> = {
     voiceError: 'تعذر تشغيل الرسالة الصوتية. أعد تحميلها أو جرّب متصفح جهازك.',
     settingsDisclosure: 'تُعرض الإعدادات الاختيارية ومعلومات الخصوصية حاليًا باللغة الإنجليزية.',
     actionsLeft: 'الخطوات المتبقية', sharedBudget: 'حصة الذكاء الاصطناعي المشتركة',
-    helpContact: 'راجع الأدلة السابقة أو تواصل مع المرسل في المحادثة التي أرسل فيها الرابط. لا يرسل Muse رسائل إلى المرسل.'
+    helpContact: 'راجع الأدلة السابقة أو تواصل مع المرسل في المحادثة التي أرسل فيها الرابط. لا يرسل Tellumia رسائل إلى المرسل.'
   }
 }
 const supplementaryEnglish = {
-  contactSender: 'Revisit earlier clues or contact {name} in the conversation where they sent your link. Muse does not send messages to the sender.',
+  contactSender: 'Revisit earlier clues or contact {name} in the conversation where they sent your link. Tellumia does not send messages to the sender.',
   adventureBudget: 'Actions left: {actionsRemaining}/12. Shared AI budget: {budgetRemaining}/{budget}.',
   noBudget: 'The shared AI budget is used up. You can still use hints or try the final answer.',
   revealLoading: 'Loading your surprise…', revealError: 'Your surprise could not be loaded.',
@@ -436,7 +436,7 @@ type SupplementaryLabels = { [Key in keyof typeof supplementaryEnglish]: string 
 const supplementaryCopies: Record<StoryLanguageCode, SupplementaryLabels> = {
   'en-US': supplementaryEnglish,
   'zh-CN': {
-    contactSender: '请回顾之前的线索，或在收到链接的对话中联系{name}。Muse不会向发送者发送消息。',
+    contactSender: '请回顾之前的线索，或在收到链接的对话中联系{name}。Tellumia不会向发送者发送消息。',
     adventureBudget: '剩余行动：{actionsRemaining}/12。共享AI额度：{budgetRemaining}/{budget}。',
     noBudget: '共享AI额度已用完。你仍然可以使用提示或尝试最终答案。',
     revealLoading: '正在加载你的惊喜…', revealError: '你的惊喜无法加载。',
@@ -444,7 +444,7 @@ const supplementaryCopies: Record<StoryLanguageCode, SupplementaryLabels> = {
     feedbackSolved: '你解开了谜题。', feedbackWrong: '还不对。请探索线索后再试一次。', feedbackSkipped: '已跳过解谜，揭晓留言', dictateAction: '口述行动'
   },
   'hi-IN': {
-    contactSender: 'पिछले सुराग देखें या जिस बातचीत में लिंक मिला था, उसमें {name} से संपर्क करें। Muse भेजने वाले को संदेश नहीं भेजता।',
+    contactSender: 'पिछले सुराग देखें या जिस बातचीत में लिंक मिला था, उसमें {name} से संपर्क करें। Tellumia भेजने वाले को संदेश नहीं भेजता।',
     adventureBudget: 'बाकी कदम: {actionsRemaining}/12। साझा AI सीमा: {budgetRemaining}/{budget}।',
     noBudget: 'साझा AI सीमा पूरी हो गई। आप अब भी संकेत ले सकते हैं या अंतिम उत्तर दे सकते हैं।',
     revealLoading: 'आपका सरप्राइज़ लोड हो रहा है…', revealError: 'आपका सरप्राइज़ लोड नहीं हो सका।',
@@ -452,7 +452,7 @@ const supplementaryCopies: Record<StoryLanguageCode, SupplementaryLabels> = {
     feedbackSolved: 'आपने पहेली सुलझा ली।', feedbackWrong: 'अभी सही नहीं है। सुराग देखें और फिर कोशिश करें।', feedbackSkipped: 'बिना पहेली सुलझाए संदेश दिखाया गया', dictateAction: 'अपना कदम बोलें'
   },
   'es-ES': {
-    contactSender: 'Revisa las pistas anteriores o contacta con {name} en la conversación donde te envió el enlace. Muse no envía mensajes al remitente.',
+    contactSender: 'Revisa las pistas anteriores o contacta con {name} en la conversación donde te envió el enlace. Tellumia no envía mensajes al remitente.',
     adventureBudget: 'Acciones restantes: {actionsRemaining}/12. Presupuesto compartido de IA: {budgetRemaining}/{budget}.',
     noBudget: 'Se ha agotado el presupuesto compartido de IA. Aún puedes usar pistas o probar la respuesta final.',
     revealLoading: 'Cargando tu sorpresa…', revealError: 'No se pudo cargar tu sorpresa.',
@@ -460,7 +460,7 @@ const supplementaryCopies: Record<StoryLanguageCode, SupplementaryLabels> = {
     feedbackSolved: 'Lo has resuelto.', feedbackWrong: 'Todavía no. Explora las pistas y vuelve a intentarlo.', feedbackSkipped: 'Revelado sin resolver el misterio', dictateAction: 'Dictar acción'
   },
   'it-IT': {
-    contactSender: 'Rileggi gli indizi precedenti o contatta {name} nella conversazione in cui ti ha inviato il link. Muse non invia messaggi al mittente.',
+    contactSender: 'Rileggi gli indizi precedenti o contatta {name} nella conversazione in cui ti ha inviato il link. Tellumia non invia messaggi al mittente.',
     adventureBudget: 'Azioni rimaste: {actionsRemaining}/12. Budget AI condiviso: {budgetRemaining}/{budget}.',
     noBudget: 'Il budget AI condiviso è esaurito. Puoi ancora chiedere indizi o provare la risposta finale.',
     revealLoading: 'Caricamento della sorpresa…', revealError: 'Impossibile caricare la sorpresa.',
@@ -469,7 +469,7 @@ const supplementaryCopies: Record<StoryLanguageCode, SupplementaryLabels> = {
     feedbackSkipped: 'Messaggio rivelato senza risolvere', dictateAction: 'Detta l’azione'
   },
   'uk-UA': {
-    contactSender: 'Переглянь попередні підказки або зв’яжися з {name} у розмові, де отримав посилання. Muse не надсилає повідомлень відправнику.',
+    contactSender: 'Переглянь попередні підказки або зв’яжися з {name} у розмові, де отримав посилання. Tellumia не надсилає повідомлень відправнику.',
     adventureBudget: 'Залишилося дій: {actionsRemaining}/12. Спільний ліміт ШІ: {budgetRemaining}/{budget}.',
     noBudget: 'Спільний ліміт ШІ вичерпано. Ти все ще можеш скористатися підказками або спробувати остаточну відповідь.',
     revealLoading: 'Завантаження сюрпризу…', revealError: 'Не вдалося завантажити сюрприз.',
@@ -478,7 +478,7 @@ const supplementaryCopies: Record<StoryLanguageCode, SupplementaryLabels> = {
     feedbackSkipped: 'Повідомлення відкрито без розгадки', dictateAction: 'Продиктувати дію'
   },
   'ar-SA': {
-    contactSender: 'راجع الأدلة السابقة أو تواصل مع {name} في المحادثة التي أرسل فيها الرابط. لا يرسل Muse رسائل إلى المرسل.',
+    contactSender: 'راجع الأدلة السابقة أو تواصل مع {name} في المحادثة التي أرسل فيها الرابط. لا يرسل Tellumia رسائل إلى المرسل.',
     adventureBudget: 'الخطوات المتبقية: {actionsRemaining}/12. حصة الذكاء الاصطناعي المشتركة: {budgetRemaining}/{budget}.',
     noBudget: 'نفدت حصة الذكاء الاصطناعي المشتركة. لا يزال بإمكانك استخدام التلميحات أو تجربة الإجابة النهائية.',
     revealLoading: 'جارٍ تحميل مفاجأتك…', revealError: 'تعذر تحميل مفاجأتك.',

@@ -70,7 +70,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(200).json({ received: true, ignored: true })
   }
   try { requireSandboxSubscription(subscription) } catch {
-    return res.status(400).json({ error: 'Unsupported Muse sandbox subscription.' })
+    return res.status(400).json({ error: 'Unsupported Tellumia sandbox subscription.' })
   }
   try { await requireSandboxAccount(stripeClient()) } catch {
     return res.status(503).json({ error: 'Could not verify the approved Stripe sandbox account.' })

@@ -24,7 +24,7 @@ export function sandboxMonthlyPriceId() {
   requireStripeSandbox()
   const price = process.env[STRIPE_TEST_CATALOGUE.monthly.priceIdEnv] ?? STRIPE_TEST_CATALOGUE.monthly.priceId
   if (!price || !/^price_[A-Za-z0-9]+$/.test(price)) {
-    throw new SharedStoryError('The Muse monthly sandbox price is not configured.', 503)
+    throw new SharedStoryError('The Tellumia monthly sandbox price is not configured.', 503)
   }
   return price
 }
@@ -66,7 +66,7 @@ export function requireSandboxSubscription(subscription: Stripe.Subscription) {
   requireStripeSandbox()
   if (subscription.livemode !== false || !isMuseSandboxSubscription(subscription) ||
       subscription.items.data.length !== 1 || subscription.items.data[0].quantity !== 1) {
-    throw new SharedStoryError('Only Muse monthly sandbox subscriptions are supported.', 400)
+    throw new SharedStoryError('Only Tellumia monthly sandbox subscriptions are supported.', 400)
   }
   requireSandboxMonthlyPrice(subscription.items.data[0].price)
 }

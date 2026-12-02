@@ -41,37 +41,37 @@ const sampleNarrationByLocale = {
   'en-US': [
     'prerecorded public Google WaveNet audio assets',
     'translated versions use browser or device speech only',
-    'No sample story text is sent to Muse cloud text-to-speech.'
+    'No sample story text is sent to Tellumia cloud text-to-speech.'
   ],
   'it-IT': [
     'file audio pubblici preregistrati di Google WaveNet',
     'le versioni tradotte usano solo la sintesi vocale del browser o del dispositivo',
-    'Il testo del campione non viene inviato al servizio di sintesi vocale cloud di Muse.'
+    'Il testo del campione non viene inviato al servizio di sintesi vocale cloud di Tellumia.'
   ],
   'es-ES': [
     'archivos de audio públicos pregrabados de Google WaveNet',
     'las versiones traducidas usan solo la voz del navegador o dispositivo',
-    'El texto de la muestra no se envía al servicio de texto a voz en la nube de Muse.'
+    'El texto de la muestra no se envía al servicio de texto a voz en la nube de Tellumia.'
   ],
   'zh-CN': [
     '预先录制的公开 Google WaveNet 音频',
     '翻译版本仅使用浏览器或设备语音',
-    '示例故事文本不会发送到 Muse 云端文本转语音服务。'
+    '示例故事文本不会发送到 Tellumia 云端文本转语音服务。'
   ],
   'hi-IN': [
     'पहले से रिकॉर्ड किए गए सार्वजनिक Google WaveNet ऑडियो',
     'अनुवादित संस्करण केवल ब्राउज़र या डिवाइस की वाणी का उपयोग करते हैं',
-    'नमूने का कहानी-पाठ Muse के क्लाउड टेक्स्ट-टू-स्पीच को नहीं भेजा जाता।'
+    'नमूने का कहानी-पाठ Tellumia के क्लाउड टेक्स्ट-टू-स्पीच को नहीं भेजा जाता।'
   ],
   'uk-UA': [
     'попередньо записані загальнодоступні аудіофайли Google WaveNet',
     'перекладені версії використовують лише мовлення браузера або пристрою',
-    'Текст прикладу не надсилається до хмарного перетворення тексту на мовлення Muse.'
+    'Текст прикладу не надсилається до хмарного перетворення тексту на мовлення Tellumia.'
   ],
   'ar-SA': [
     'ملفات صوتية عامة مسجلة مسبقاً من Google WaveNet',
     'النسخ المترجمة فتستخدم كلام المتصفح أو الجهاز فقط',
-    'لا يُرسل نص القصة التجريبية إلى خدمة تحويل النص إلى كلام السحابية من Muse.'
+    'لا يُرسل نص القصة التجريبية إلى خدمة تحويل النص إلى كلام السحابية من Tellumia.'
   ]
 }
 

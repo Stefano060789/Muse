@@ -97,7 +97,7 @@ export default function AccountPage() {
       setStoryLanguage(selected.code)
       setSettingsNotice(interfaceText('languageSaved', interfaceLanguage))
     } catch (cause) {
-      setSettingsError(cause instanceof Error ? cause.message : 'Could not save your Muse language.')
+      setSettingsError(cause instanceof Error ? cause.message : 'Could not save your Tellumia language.')
     }
   }
 
@@ -196,7 +196,7 @@ export default function AccountPage() {
   }
 
   return <>
-    <Head><title>{`Muse — ${interfaceText('settingsTitle', interfaceLanguage)}`}</title><meta name="description" content={interfaceText('settingsSubtitle', interfaceLanguage)} /></Head>
+    <Head><title>{`Tellumia — ${interfaceText('settingsTitle', interfaceLanguage)}`}</title><meta name="description" content={interfaceText('settingsSubtitle', interfaceLanguage)} /></Head>
     <main className="atelier-page" lang={interfaceLanguage} dir={STORY_LANGUAGES.find(option => option.code === interfaceLanguage)?.dir}>
       <div className="atelier-shell atelier-shell--narrow muse-settings">
         <h1 className="atelier-title">{interfaceText('settingsTitle', interfaceLanguage)}</h1>

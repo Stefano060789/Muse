@@ -9,7 +9,7 @@ const copies = {
     personalAction: 'Open My stories',
     sharedTitle: 'Shared Story',
     sharedDescription: 'Share a story by private link, or play together.',
-    sharedAllowance: 'Included in Muse Plus. Shares the package allowance of 10 new stories and 120 AI interactions with My Story.',
+    sharedAllowance: 'Included in Tellumia Plus. Shares the package allowance of 10 new stories and 120 AI interactions with My Story.',
     sharedAction: 'Create a Shared Story',
   },
   'it-IT': {
@@ -20,7 +20,7 @@ const copies = {
     personalAction: 'Apri Le mie storie',
     sharedTitle: 'Storia condivisa',
     sharedDescription: 'Condividi una storia con un link privato o giocate insieme.',
-    sharedAllowance: 'Inclusa in Muse Plus. Condivide con La mia storia il limite del pacchetto: 10 nuove storie e 120 interazioni IA.',
+    sharedAllowance: 'Inclusa in Tellumia Plus. Condivide con La mia storia il limite del pacchetto: 10 nuove storie e 120 interazioni IA.',
     sharedAction: 'Crea una storia condivisa',
   },
   'es-ES': {
@@ -31,7 +31,7 @@ const copies = {
     personalAction: 'Abrir Mis historias',
     sharedTitle: 'Historia compartida',
     sharedDescription: 'Comparte una historia con un enlace privado o jugad juntos.',
-    sharedAllowance: 'Incluida en Muse Plus. Comparte con Mi historia el límite del paquete: 10 historias nuevas y 120 interacciones IA.',
+    sharedAllowance: 'Incluida en Tellumia Plus. Comparte con Mi historia el límite del paquete: 10 historias nuevas y 120 interacciones IA.',
     sharedAction: 'Crear una historia compartida',
   },
   'zh-CN': {
@@ -42,7 +42,7 @@ const copies = {
     personalAction: '打开我的故事',
     sharedTitle: '共享故事',
     sharedDescription: '通过私密链接分享故事，或一起游玩。',
-    sharedAllowance: '包含在 Muse Plus 中。与我的故事共用每期 10 个新故事和 120 次 AI 互动额度。',
+    sharedAllowance: '包含在 Tellumia Plus 中。与我的故事共用每期 10 个新故事和 120 次 AI 互动额度。',
     sharedAction: '创建共享故事',
   },
   'hi-IN': {
@@ -53,7 +53,7 @@ const copies = {
     personalAction: 'मेरी कहानियाँ खोलें',
     sharedTitle: 'Shared Story',
     sharedDescription: 'निजी लिंक से कहानी साझा करें या साथ खेलें।',
-    sharedAllowance: 'Muse Plus में शामिल। My Story के साथ 10 नई कहानियों और 120 AI संवादों की साझा सीमा।',
+    sharedAllowance: 'Tellumia Plus में शामिल। My Story के साथ 10 नई कहानियों और 120 AI संवादों की साझा सीमा।',
     sharedAction: 'Shared Story बनाएँ',
   },
   'uk-UA': {
@@ -64,7 +64,7 @@ const copies = {
     personalAction: 'Відкрити мої історії',
     sharedTitle: 'Спільна історія',
     sharedDescription: 'Поділіться історією приватним посиланням або грайте разом.',
-    sharedAllowance: 'Входить до Muse Plus. Спільний ліміт із «Моєю історією»: 10 нових історій і 120 взаємодій ШІ.',
+    sharedAllowance: 'Входить до Tellumia Plus. Спільний ліміт із «Моєю історією»: 10 нових історій і 120 взаємодій ШІ.',
     sharedAction: 'Створити спільну історію',
   },
   'ar-SA': {
@@ -75,7 +75,7 @@ const copies = {
     personalAction: 'افتح قصصي',
     sharedTitle: 'قصة مشتركة',
     sharedDescription: 'شارك قصة برابط خاص أو العبوا معًا.',
-    sharedAllowance: 'مشمولة في Muse Plus. تتشارك مع قصتي حد الباقة: 10 قصص جديدة و120 تفاعلًا بالذكاء الاصطناعي.',
+    sharedAllowance: 'مشمولة في Tellumia Plus. تتشارك مع قصتي حد الباقة: 10 قصص جديدة و120 تفاعلًا بالذكاء الاصطناعي.',
     sharedAction: 'أنشئ قصة مشتركة',
   }
 } satisfies Record<StoryLanguageCode, Record<string, string>>

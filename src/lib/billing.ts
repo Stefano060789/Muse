@@ -89,7 +89,7 @@ export async function reserveBillingUsage(ownerId: string, requestId: string, ki
   if (result.allowed === true) return
   const planLimitReasons = ['story_limit', 'interaction_limit', 'trial_or_subscription_ended', 'subscription_period_unavailable']
   if (creator && typeof result.reason === 'string' && planLimitReasons.includes(result.reason)) return
-  const benefit = 'Muse Plus includes 10 story creations and 120 AI interactions each month. Your saved stories remain available. Visit /billing to subscribe and keep creating.'
+  const benefit = 'Tellumia Plus includes 10 story creations and 120 AI interactions each month. Your saved stories remain available. Visit /billing to subscribe and keep creating.'
   const limit = result.reason === 'story_limit'
     ? 'You have used this period’s story creations. '
     : result.reason === 'interaction_limit'
@@ -102,14 +102,14 @@ export async function applyStripeSubscription(subscription: Stripe.Subscription)
   requireSandboxSubscription(subscription)
   await requireSandboxAccount(stripeClient())
   const ownerId = subscription.metadata?.muse_owner_id
-  if (!ownerId) throw new SharedStoryError('Stripe subscription is missing its Muse account reference.', 400)
+  if (!ownerId) throw new SharedStoryError('Stripe subscription is missing its Tellumia account reference.', 400)
   const status = subscription.status === 'active' ? 'active'
     : subscription.status === 'past_due' ? 'past_due'
       : 'canceled'
   const admin = billingDatabase()
   const { data: current, error: lookupError } = await admin.from('muse_billing_accounts')
     .select('period_started_at,period_ends_at').eq('owner_id', ownerId).maybeSingle()
-  if (lookupError || !current) throw new SharedStoryError('Could not find the Muse account for this subscription.', 503)
+  if (lookupError || !current) throw new SharedStoryError('Could not find the Tellumia account for this subscription.', 503)
   const periodStartedAt = new Date(subscription.current_period_start * 1000).toISOString()
   const periodEndsAt = new Date(subscription.current_period_end * 1000).toISOString()
   const periodChanged = current.period_started_at !== periodStartedAt || current.period_ends_at !== periodEndsAt
@@ -123,5 +123,5 @@ export async function applyStripeSubscription(subscription: Stripe.Subscription)
     ...(periodChanged ? { stories_used: 0, interactions_used: 0 } : {}),
     updated_at: new Date().toISOString()
   }).eq('owner_id', ownerId)
-  if (error) throw new SharedStoryError('Could not update Muse subscription status.', 503)
+  if (error) throw new SharedStoryError('Could not update Tellumia subscription status.', 503)
 }

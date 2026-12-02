@@ -66,7 +66,7 @@ async function main() {
       title: '<script>alert("no")</script>',
       teaser: 'A curious beginning & a gentle path toward something new.',
       mood: 'Curious & hopeful',
-      brand: 'Muse',
+      brand: 'Tellumia',
       tagline: 'A story shaped around you.',
       url: 'https://muse.example/?a=1&b=2'
     })
@@ -77,13 +77,13 @@ async function main() {
     assert.match(svg, /https:\/\/muse\.example\/\?a=1&amp;b=2/)
     const cjkSvg = visual.createPersonalStoryShareSvg({
       title: '星'.repeat(100), teaser: '故事从一个温柔的邀请开始。', mood: '希望',
-      brand: 'Muse', tagline: '为你量身打造的故事。', url: 'https://muse.example'
+      brand: 'Tellumia', tagline: '为你量身打造的故事。', url: 'https://muse.example'
     })
     const titleText = [...cjkSvg.matchAll(/<tspan x="96" dy="[^"]*">([^<]*)<\/tspan>/g)]
       .slice(0, 3).map(match => match[1]).join('')
     assert.ok(Array.from(titleText).length <= 79, 'Long unspaced titles are wrapped and truncated')
     assert.ok(titleText.endsWith('…'))
-    const message = visual.personalStoryShareText('My story', 'A gentle beginning.', 'Hopeful', 'Made with Muse. Create your own story at', 'https://muse.example')
+    const message = visual.personalStoryShareText('My story', 'A gentle beginning.', 'Hopeful', 'Made with Tellumia. Create your own story at', 'https://muse.example')
     assert.match(message, /My story/)
     assert.match(message, /Create your own story at https:\/\/muse\.example/)
   })

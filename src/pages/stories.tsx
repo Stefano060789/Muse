@@ -8,7 +8,7 @@ export default function StoriesPage() {
   const copy = storiesHubCopy(language)
   return <>
     <Head>
-      <title>{`Muse — ${copy.title}`}</title>
+      <title>{`Tellumia — ${copy.title}`}</title>
       <meta name="description" content={copy.subtitle} />
     </Head>
     <main className="atelier-page" lang={language}>

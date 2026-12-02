@@ -123,7 +123,7 @@ export default function LibraryPage() {
     })
     const data = await response.json()
     if (!response.ok) {
-      throw new Error(data.error || 'Could not load progress. Sign in to your Muse account and try again.')
+      throw new Error(data.error || 'Could not load progress. Sign in to your Tellumia account and try again.')
     }
     return parseSharedStoryProgress(data.progress)
   }
@@ -131,7 +131,7 @@ export default function LibraryPage() {
   const sharedEntries = entries.filter(entry => entry.kind === 'shared')
   return (
     <>
-      <Head><title>{`Muse - ${text('archiveTitle', interfaceLanguage)}`}</title><meta name="description" content={text('archiveSubtitle', interfaceLanguage)} /></Head>
+      <Head><title>{`Tellumia - ${text('archiveTitle', interfaceLanguage)}`}</title><meta name="description" content={text('archiveSubtitle', interfaceLanguage)} /></Head>
       <main className="atelier-page muse-collection-page" lang={interfaceLanguage} style={{ padding: 'clamp(1rem, 4vw, 1.5rem)' }}>
         <div className="muse-collection-layout">
           <h1 className="atelier-title">{text('archiveTitle', interfaceLanguage)}</h1>
@@ -200,7 +200,7 @@ export default function LibraryPage() {
             </button>
             {recoveryError ? <p role="alert">{recoveryError} <Link href="/account">Sign in or create an account</Link>.</p> : null}
             {recoveryNotice ? <p role="status">{recoveryNotice}</p> : null}
-            {origin && recipientShareDetails(origin, '').localOnly && <p role="note">Local-only address: recipient links from this browser will not work on another device. Use a publicly reachable Muse address to share.</p>}
+            {origin && recipientShareDetails(origin, '').localOnly && <p role="note">Local-only address: recipient links from this browser will not work on another device. Use a publicly reachable Tellumia address to share.</p>}
             {!sharedEntries.length && <p>{text('noGiftStories', interfaceLanguage)} <Link href="/shared#new">{text('createGift', interfaceLanguage)}</Link>.</p>}
             {sharedEntries.map(entry => {
               const recipient = entry.story.playToken && origin ? recipientShareDetails(origin, entry.story.playToken) : null
