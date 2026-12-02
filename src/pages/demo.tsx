@@ -33,7 +33,7 @@ export default function DemoPage() {
       {!opened ? <section className="atelier-card" style={{ textAlign: 'center', padding: '3rem 1rem' }}>
         <p>{copy.openingPrompt}</p><h1 style={{ fontSize: 'clamp(2rem, 7vw, 3rem)' }}>{story.title}</h1>
         <p style={{ lineHeight: 1.8 }}>{story.dedication}</p>
-        <button style={{ ...button, background: '#2d2926', color: 'white' }} onClick={() => setOpened(true)}>{copy.openStory}</button>
+        <button style={{ ...button, background: '#3b2d36', color: 'white' }} onClick={() => setOpened(true)}>{copy.openStory}</button>
         <p>{copy.durationNotice}</p>
       </section> : revealed ? <section className="atelier-card">
         <h1>{copy.revealHeading}</h1><p style={{ lineHeight: 1.8 }}>{story.message}</p>
@@ -41,7 +41,7 @@ export default function DemoPage() {
         <h2>{copy.yourChoices}</h2>
         <ol>{selectedChoices.map((choice, index) => <li key={`${index}:${choice}`}>{choice}</li>)}</ol>
         <p>{copy.revealFor}</p>
-        <Link href="/shared#new" style={{ ...button, display: 'inline-block', background: '#2d2926', color: 'white', textDecoration: 'none' }}>{copy.createGift}</Link>
+        <Link href="/shared#new" style={{ ...button, display: 'inline-block', background: '#3b2d36', color: 'white', textDecoration: 'none' }}>{copy.createGift}</Link>
         <p><Link href="/story?new=1" style={{ color: 'inherit' }}>{copy.tryPersonal}</Link></p>
         <button style={button} onClick={() => { setOpened(false); setScene(0); setRevealed(false); setSelectedChoices([]) }}>{copy.restart}</button>
       </section> : <section className="atelier-card">
@@ -60,12 +60,12 @@ export default function DemoPage() {
                 next[scene] = choice
                 return next
               })}
-              style={{ ...button, background: selectedChoice === choice ? '#2d2926' : '#fffaf6', color: selectedChoice === choice ? 'white' : '#2d2926' }}>
+              style={{ ...button, background: selectedChoice === choice ? '#3b2d36' : '#fffaf6', color: selectedChoice === choice ? 'white' : '#3b2d36' }}>
               {choice}
             </button>)}
           </div>
         </fieldset>
-        <button type="button" disabled={!selectedChoice} style={{ ...button, background: '#2d2926', color: 'white', opacity: selectedChoice ? 1 : 0.55 }}
+        <button type="button" disabled={!selectedChoice} style={{ ...button, background: '#3b2d36', color: 'white', opacity: selectedChoice ? 1 : 0.55 }}
           onClick={continueStory}>{scene === story.scenes.length - 1 ? copy.revealButton : copy.continue}</button>
       </section>}
       <p style={{ fontSize: '0.9rem', lineHeight: 1.6, marginTop: '2rem' }}>{copy.privacyNotice}</p>
