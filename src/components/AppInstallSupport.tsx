@@ -18,7 +18,7 @@ export default function AppInstallSupport() {
       <link rel="apple-touch-icon" href="/icons/tellumia-180.png" />
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&display=swap" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet" />
       <title>Tellumia — Stories that bring light</title>
       <meta name="description" content="Step into a story made for you. Tellumia turns memories, interests, and relationships into adventures to keep and share." />
       <meta name="theme-color" content="#f5f0e4" />

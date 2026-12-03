@@ -7,7 +7,7 @@
   --line: #e0d5bf;
   --surface: #fffdf8;
   --stone: #b9ae9a;
-  --serif: 'Italiana', Georgia, 'Times New Roman', serif;
+  --serif: 'Lora', Georgia, 'Times New Roman', serif;
   --sans: 'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
@@ -1009,7 +1009,7 @@ main.atelier-page.atelier-home {
   --line: #e0d5bf;
   --surface: #fffdf8;
   --stone: #b9ae9a;
-  --serif: 'Italiana', Georgia, 'Times New Roman', serif;
+  --serif: 'Lora', Georgia, 'Times New Roman', serif;
   --sans: 'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
@@ -1051,7 +1051,7 @@ body { background: var(--paper); color: var(--ink); }
 .tellumia-wordmark {
   display: inline-flex;
   align-items: baseline;
-  font-family: 'Italiana', Georgia, serif;
+  font-family: var(--serif);
   font-size: 1.82rem;
   font-weight: 400;
   letter-spacing: -0.045em;
