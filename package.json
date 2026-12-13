@@ -9,7 +9,7 @@
     "test:public-pages": "node scripts/billing-preview.test.cjs && node scripts/demo-localization.test.cjs && node scripts/public-legal-localization.test.cjs && node scripts/privacy-consent.test.cjs && node scripts/navigation.test.cjs",
     "test:onboarding": "node scripts/onboarding.test.cjs",
     "test:design": "node scripts/navigation.test.cjs && node scripts/my-stories-ui.test.cjs && node scripts/onboarding.test.cjs && node scripts/personal-creation-ui.test.cjs && node scripts/story-recap.test.cjs && node scripts/gift-ui.test.cjs && node scripts/billing-preview.test.cjs",
-    "test:billing": "node scripts/billing-preview.test.cjs && node scripts/stripe-sandbox.test.cjs && node scripts/creator-billing.test.cjs",
+      "test:billing": "node scripts/billing-preview.test.cjs && node scripts/stripe-sandbox.test.cjs && node scripts/creator-billing.test.cjs && node scripts/billing-portal.test.cjs",
     "test:languages": "node scripts/story-language.test.cjs",
     "test:romance": "node scripts/story-romance.test.cjs && node scripts/romance-access.test.cjs",
     "test:creator-access": "node scripts/creator-access.test.cjs",
@@ -49,7 +49,8 @@
     "test:studio": "node scripts/studio-narration.test.cjs && node scripts/studio-ui.test.cjs",
     "typecheck": "tsc --noEmit",
     "start": "next start",
-    "lint": "next lint"
+      "lint": "next lint",
+      "licence:inventory": "license-checker --json --out docs/LICENSE_INVENTORY_AUTO.json --start . --production"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.0.0",
@@ -63,6 +64,7 @@
     "postcss": "8.5.29"
   },
   "devDependencies": {
+    "@lizenz/checker": "^0.0.2",
     "@types/qrcode": "^1.5.5",
     "@types/react": "^18.3.31",
     "typescript": "^5.0.0"
