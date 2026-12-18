@@ -2,6 +2,7 @@ import Head from 'next/head'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import InstallApp from '../components/InstallApp'
+import TellumiaEmblem from '../components/TellumiaEmblem'
 import { HeartsIcon, MirrorIcon, QuillIcon } from '../components/TellumiaIcons'
 import { loadStoryLibrary, selectPersonalStory, type LibraryEntry } from '../lib/storyLibrary'
 import { interfaceText, useInterfaceLanguage } from '../lib/interfaceLanguage'
@@ -71,7 +72,12 @@ export default function Home() {
     <main className="atelier-page atelier-home" lang={language} dir={direction}>
       <div className="atelier-shell">
         <section className="muse-home-hero" aria-labelledby="welcome-title">
-          <div className="muse-home-hero__copy">
+          <div className="muse-home-hero__copy" onPointerMove={event => {
+            const box = event.currentTarget.getBoundingClientRect()
+            event.currentTarget.style.setProperty('--torch-x', `${event.clientX - box.left}px`)
+            event.currentTarget.style.setProperty('--torch-y', `${event.clientY - box.top}px`)
+          }}>
+            <span className="muse-torchlight" aria-hidden="true" />
             <p className="atelier-eyebrow muse-home-kicker">{interfaceText('welcomeEyebrow', language)}</p>
             <h1 id="welcome-title">{interfaceText('homeTitle', language)}</h1>
             <p className="muse-home-intro">{interfaceText('homeSubtitle', language)}</p>
@@ -80,6 +86,7 @@ export default function Home() {
               <p>{interfaceText('sampleNote', language)}</p>
             </div>
           </div>
+          <div className="muse-home-emblem"><TellumiaEmblem /></div>
         </section>
         {libraryReady && !libraryError && returnStory && <section className="atelier-card muse-home-return" aria-label={activeStory ? pageText('continueStory', language) : pageText('readStory', language)}>
             <div>

@@ -1338,3 +1338,204 @@ main.atelier-page :is(input, select, textarea):focus-visible { outline-color: va
   .muse-home-choice, .muse-nav-begin, .muse-home-sample a { transition: none; }
   .muse-home-choice:hover, .muse-nav-begin:hover, .muse-home-sample a:hover { transform: none; }
 }
+
+/* Lumière layer: torch & book motion */
+@keyframes lum-flicker {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  20% { transform: scale(0.97, 1.04) skewX(-1.5deg); }
+  45% { transform: scale(1.02, 0.97) skewX(1deg); }
+  70% { transform: scale(0.98, 1.03) skewX(-0.6deg); }
+}
+@keyframes lum-glow { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes lum-ember {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 0.95; }
+  100% { transform: translate(var(--drift, 0), -46px); opacity: 0; }
+}
+@keyframes lum-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes lum-fill-in { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+@keyframes lum-rise { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes lum-spin { to { transform: rotate(360deg); } }
+@keyframes lum-twinkle { 0%, 100% { opacity: 0.35; transform: scale(0.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.1) rotate(45deg); } }
+@keyframes lum-page-turn {
+  0%, 72% { transform: scaleX(1) skewY(0deg); opacity: 0; }
+  74% { opacity: 1; }
+  86% { transform: scaleX(0.05) skewY(-6deg); opacity: 1; }
+  98% { transform: scaleX(-1) skewY(0deg); opacity: 1; }
+  100% { transform: scaleX(-1); opacity: 0; }
+}
+@keyframes lum-ink-sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes lum-sweep { 0%, 70% { transform: translateX(-120%) skewX(-20deg); } 100% { transform: translateX(260%) skewX(-20deg); } }
+@keyframes lum-heartbeat { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.14); } 55% { transform: scale(0.97); } }
+@keyframes lum-write { 0%, 100% { transform: rotate(0deg) translate(0, 0); } 30% { transform: rotate(-6deg) translate(-1px, 0.5px); } 65% { transform: rotate(4deg) translate(1px, -0.5px); } }
+@keyframes lum-lid { 0%, 100% { transform: translateY(0) rotate(0deg); } 45% { transform: translateY(-2.2px) rotate(-5deg); } }
+@keyframes lum-glint { 0% { opacity: 0; } 40% { opacity: 1; } 100% { opacity: 0.4; } }
+
+/* Hero emblem */
+.muse-home-hero { position: relative; }
+@media (min-width: 900px) {
+  .muse-home-hero { grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr) !important; gap: clamp(1rem, 3vw, 2.5rem) !important; }
+}
+.muse-home-emblem {
+  display: grid;
+  place-items: center;
+  animation: lum-rise 1.2s 0.5s cubic-bezier(.2, .7, .2, 1) both;
+}
+.tellumia-emblem { width: min(100%, 300px); height: auto; overflow: visible; filter: drop-shadow(0 24px 30px rgba(122, 70, 80, 0.18)); }
+.tellumia-emblem .em-glow { transform-box: fill-box; transform-origin: center; animation: lum-glow 3.6s ease-in-out infinite; }
+.tellumia-emblem .em-halo { transform-box: fill-box; transform-origin: center; animation: lum-spin 80s linear infinite; }
+.tellumia-emblem .em-halo--inner { animation-duration: 120s; animation-direction: reverse; }
+.tellumia-emblem .em-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: lum-draw 1.6s var(--d, 0s) cubic-bezier(.6, .1, .2, 1) forwards; }
+.tellumia-emblem .em-fill { fill-opacity: 0; animation: lum-draw 1.6s var(--d, 0s) cubic-bezier(.6, .1, .2, 1) forwards, lum-fill-in 1s calc(var(--d, 0s) + 0.9s) ease forwards; }
+.tellumia-emblem .em-lines { opacity: 0; animation: lum-rise 1s 1.3s ease forwards; }
+.tellumia-emblem .em-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: lum-rise 1s 1.1s ease both, lum-flicker 2.4s 2.1s ease-in-out infinite;
+}
+.tellumia-emblem .em-flame__mid { transform-box: fill-box; transform-origin: 50% 100%; animation: lum-flicker 1.7s ease-in-out infinite reverse; }
+.tellumia-emblem .em-flame__core { transform-box: fill-box; transform-origin: 50% 100%; animation: lum-flicker 1.2s ease-in-out infinite; }
+.tellumia-emblem .em-ember { opacity: 0; animation: lum-ember 3.4s var(--delay, 0s) ease-out infinite; }
+.tellumia-emblem .em-spark { transform-box: fill-box; transform-origin: center; animation: lum-twinkle 3.2s ease-in-out infinite; }
+.tellumia-emblem .em-spark--late { animation-delay: 1.6s; }
+.tellumia-emblem .em-turning-page {
+  transform-box: view-box;
+  transform-origin: 120px 0;
+  opacity: 0;
+  animation: lum-page-turn 11s 2.5s ease-in-out infinite;
+}
+
+/* Hero copy: staggered entrance, illuminated headline, torchlight */
+.muse-home-hero__copy { position: relative; overflow: hidden; }
+.muse-home-hero__copy > :not(.muse-torchlight) { position: relative; z-index: 1; animation: lum-rise 1s cubic-bezier(.2, .7, .2, 1) both; }
+.muse-home-hero__copy > .muse-home-kicker { animation-delay: 0.1s; }
+.muse-home-hero__copy > h1 { animation-delay: 0.25s; }
+.muse-home-hero__copy > .muse-home-intro { animation-delay: 0.45s; }
+.muse-home-hero__copy > .muse-home-sample { animation-delay: 0.6s; }
+.muse-home-hero h1 {
+  background: linear-gradient(100deg, var(--maison-ink) 0 42%, var(--maison-gold) 48%, var(--maison-rose) 52%, var(--maison-ink) 58% 100%);
+  background-size: 300% 100%;
+  background-position: 0 0;
+  padding: 0.04em 0.08em 0.16em 0;
+  margin-bottom: 0.6rem !important;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: lum-rise 1s 0.25s cubic-bezier(.2, .7, .2, 1) both, lum-ink-sheen 2.6s 0.9s ease-in-out both !important;
+}
+.muse-torchlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(260px circle at var(--torch-x, 30%) var(--torch-y, 40%), rgba(255, 220, 170, 0.38), rgba(247, 205, 196, 0.14) 45%, transparent 70%);
+  transition: opacity 0.6s ease;
+}
+.muse-home-hero__copy:hover .muse-torchlight { opacity: 1; }
+
+/* CTA: gilt shimmer */
+.muse-home-sample a, .muse-nav-begin { position: relative; overflow: hidden; isolation: isolate; }
+.muse-home-sample a::after, .muse-nav-begin::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, rgba(255, 228, 190, 0.45), transparent);
+  animation: lum-sweep 6s 2s ease-in-out infinite;
+  pointer-events: none;
+}
+.muse-home-sample a .muse-home-arrow { transition: transform 0.35s ease; }
+.muse-home-sample a:hover .muse-home-arrow { transform: translateX(5px); }
+
+/* Choice cards: staggered reveal + gilded sheen */
+.muse-home-paths > * { animation: lum-rise 0.9s cubic-bezier(.2, .7, .2, 1) both; }
+.muse-home-paths > :nth-child(1) { animation-delay: 0.75s; }
+.muse-home-paths > :nth-child(2) { animation-delay: 0.88s; }
+.muse-home-paths > :nth-child(3) { animation-delay: 1.01s; }
+.muse-home-choice {
+  overflow: hidden;
+  background-image: linear-gradient(115deg, transparent 35%, rgba(255, 236, 205, 0.75) 50%, transparent 65%) !important;
+  background-size: 260% 100% !important;
+  background-position: 120% 0 !important;
+  background-repeat: no-repeat !important;
+  transition: transform 0.4s cubic-bezier(.2, .7, .2, 1), box-shadow 0.4s ease, border-color 0.4s ease, background-position 0.9s ease !important;
+}
+.muse-home-choice:hover, .muse-home-choice:focus-visible { background-position: -20% 0 !important; }
+.muse-home-choice .muse-home-arrow { transition: transform 0.35s ease; }
+.muse-home-choice:hover .muse-home-arrow { transform: translateX(5px); }
+.muse-home-choice__number { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+.muse-home-choice:hover .muse-home-choice__number {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 2px #fffaf5, inset 0 0 0 3px rgba(184, 146, 81, 0.35), 0 0 0 6px rgba(233, 201, 160, 0.25), 0 10px 22px -10px rgba(184, 146, 81, 0.7) !important;
+}
+
+/* Icons: draw, twinkle, and personality on hover */
+.tellumia-icon { overflow: visible; }
+.tellumia-icon .ti-spark { fill: var(--maison-gold) !important; stroke: none !important; transform-box: fill-box; transform-origin: center; animation: lum-twinkle 3.4s ease-in-out infinite; }
+.tellumia-icon .ti-spark--late { animation-delay: 1.7s; }
+.tellumia-icon .ti-glint { stroke: var(--maison-gold) !important; }
+.tellumia-icon :is(.ti-heart, .ti-quill__feather, .ti-lid) { transform-box: fill-box; }
+.tellumia-icon .ti-heart { transform-origin: 50% 80%; }
+.tellumia-icon .ti-quill__feather { transform-origin: 15% 90%; }
+.tellumia-icon .ti-lid { transform-origin: 10% 100%; }
+:is(.muse-nav-link, .muse-home-choice, .muse-nav-account):is(:hover, :focus-visible) .ti-main {
+  stroke-dasharray: 1;
+  animation: lum-draw 0.9s cubic-bezier(.6, .1, .2, 1) both;
+}
+:is(.muse-nav-link, .muse-home-choice):is(:hover, :focus-visible) .ti-heart { animation: lum-draw 0.9s ease both, lum-heartbeat 1.1s 0.2s ease-in-out infinite; }
+:is(.muse-nav-link, .muse-home-choice):is(:hover, :focus-visible) .ti-heart--small { animation-delay: 0s, 0.45s; }
+:is(.muse-nav-link, .muse-home-choice):is(:hover, :focus-visible) .ti-quill__feather { animation: lum-write 1.2s ease-in-out infinite; }
+:is(.muse-nav-link, .muse-home-choice):is(:hover, :focus-visible) .ti-ink { stroke-dasharray: 1; animation: lum-draw 1.2s ease both; }
+:is(.muse-nav-link, .muse-home-choice):is(:hover, :focus-visible) .ti-lid { animation: lum-lid 1.4s ease-in-out infinite; }
+:is(.muse-nav-link, .muse-home-choice):is(:hover, :focus-visible) .ti-glint { animation: lum-glint 0.8s ease both; }
+.muse-nav-link .muse-nav-icon { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.muse-nav-link:hover .muse-nav-icon { transform: translateY(-1px); box-shadow: inset 0 0 0 2px #fffaf5, inset 0 0 0 3px rgba(184, 146, 81, 0.3), 0 6px 14px -8px rgba(184, 146, 81, 0.8) !important; }
+
+/* Brand mark: a living flame and turning pages */
+.atelier-brand .tellumia-mark { overflow: visible; }
+.tellumia-mark .tm-glow { transform-box: fill-box; transform-origin: center; opacity: 0.5; animation: lum-glow 3s ease-in-out infinite; }
+.tellumia-mark .tm-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: lum-flicker 2.2s ease-in-out infinite; }
+.tellumia-mark .tm-page { transform-box: fill-box; transition: transform 0.6s cubic-bezier(.2, .7, .2, 1); }
+.tellumia-mark .tm-page--left { transform-origin: 100% 50%; }
+.tellumia-mark .tm-page--right { transform-origin: 0 50%; }
+.atelier-brand:hover .tm-page--left { transform: perspective(40px) rotateY(18deg); }
+.atelier-brand:hover .tm-page--right { transform: perspective(40px) rotateY(-18deg); }
+.atelier-brand:hover .tm-glow { opacity: 0.95; }
+
+/* Inner pages: gentle arrival and a flame ornament under titles */
+main.atelier-page:not(.atelier-home) { animation: lum-rise 0.9s cubic-bezier(.2, .7, .2, 1) both; }
+main.atelier-page:not(.atelier-home) .atelier-title::after {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% 0 50% 50% !important;
+  background: linear-gradient(135deg, #f3cf98, #e7b9a4) !important;
+  border: 1px solid var(--maison-gold) !important;
+  box-shadow: 0 0 10px 2px rgba(233, 201, 160, 0.7);
+  animation: lum-glow 3s ease-in-out infinite;
+}
+main.atelier-page :is(.atelier-card, .muse-collection-card) { transition: transform 0.4s cubic-bezier(.2, .7, .2, 1), box-shadow 0.4s ease, border-color 0.4s ease; }
+main.atelier-page :is(a.atelier-card, a.muse-collection-card, .muse-collection-card:has(a)):hover {
+  transform: translateY(-3px);
+  border-color: var(--maison-gold);
+  box-shadow: 0 26px 50px -30px rgba(122, 70, 80, 0.5), inset 0 1px #fff;
+}
+
+@media (max-width: 899px) {
+  .muse-home-emblem { order: -1; margin-bottom: -3.5rem; position: relative; z-index: 2; pointer-events: none; }
+  .tellumia-emblem { width: 150px; }
+  .muse-home-hero__copy { padding-top: 3.5rem !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tellumia-emblem *, .tellumia-mark *, .tellumia-icon *,
+  .muse-home-emblem, .muse-home-hero__copy > *, .muse-home-paths > *, main.atelier-page:not(.atelier-home),
+  .muse-home-sample a::after, .muse-nav-begin::after, main.atelier-page .atelier-title::after {
+    animation: none !important;
+  }
+  .tellumia-emblem .em-draw { stroke-dashoffset: 0; }
+  .tellumia-emblem .em-fill { fill-opacity: 1; }
+  .tellumia-emblem .em-lines { opacity: 1; }
+  .muse-home-hero h1 { animation: none !important; }
+}
