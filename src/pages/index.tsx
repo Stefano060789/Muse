@@ -2,6 +2,7 @@ import Head from 'next/head'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import InstallApp from '../components/InstallApp'
+import { HeartsIcon, MirrorIcon, QuillIcon } from '../components/TellumiaIcons'
 import { loadStoryLibrary, selectPersonalStory, type LibraryEntry } from '../lib/storyLibrary'
 import { interfaceText, useInterfaceLanguage } from '../lib/interfaceLanguage'
 import { interfacePageText as pageText } from '../lib/interfacePages'
@@ -95,7 +96,7 @@ export default function Home() {
         <section className="muse-home-paths" aria-label={stories.subtitle}>
           <Link href="/myself" className="muse-home-choice muse-home-choice--myself">
             <span className="muse-home-choice__number" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7" r="3.5" /><path d="M5 20c.5-4.5 2.8-7 7-7s6.5 2.5 7 7" /></svg>
+              <MirrorIcon />
             </span>
             <div>
               <p className="atelier-eyebrow">{pageText('myselfEyebrow', language)}</p>
@@ -105,7 +106,7 @@ export default function Home() {
           </Link>
           <Link href="/my-stories" className="muse-home-choice" aria-labelledby="personal-story-title">
             <span className="muse-home-choice__number" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M5 20c6-3 6-12 15-17-1.5 10-6 15-13 16M5 20l5-4m1-6 3 2" /></svg>
+              <QuillIcon />
             </span>
             <div>
               <p className="atelier-eyebrow">{interfaceText('homeJustForYou', language)}</p>
@@ -116,7 +117,7 @@ export default function Home() {
           </Link>
           <Link href="/shared#new" className="muse-home-choice muse-home-choice--shared" aria-labelledby="shared-story-title">
             <span className="muse-home-choice__number" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="8.5" cy="7.5" r="2.5" /><circle cx="16" cy="8.5" r="2" /><path d="M3.5 17c.3-3.2 2-4.8 5-4.8s4.7 1.6 5 4.8v.5h-10V17Zm10.2-3.4c.6-.8 1.4-1.2 2.6-1.2 2.4 0 3.8 1.6 4 4.4v.7h-6" /><path d="M4 21c2.7-1 5.3-1 8 0 2.7-1 5.3-1 8 0M12 20.5V22" /></svg>
+              <HeartsIcon />
             </span>
             <div>
               <p className="atelier-eyebrow">{interfaceText('homeForSomeone', language)}</p>

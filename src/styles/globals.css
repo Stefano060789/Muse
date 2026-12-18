@@ -1149,3 +1149,192 @@ main.atelier-page:not(.atelier-home) a[style*="background"] {
   .tellumia-wordmark { font-size: 1.58rem; }
   .atelier-brand .tellumia-mark { width: 34px; height: 34px; }
 }
+
+/* Maison layer: feminine Renaissance — ivory, blush, rose, champagne gold */
+:root, .muse-world {
+  --serif: 'Cormorant Garamond', 'Cormorant', Garamond, Georgia, serif;
+  --sans: 'Jost', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --maison-ivory: #fbf6f1;
+  --maison-blush: #f4e4e0;
+  --maison-rose: #9a5560;
+  --maison-gold: #b8925a;
+  --maison-ink: #4a3540;
+  --maison-muted: #7b6670;
+  --ink: var(--maison-ink);
+  --plum: var(--maison-rose);
+  --muted: var(--maison-muted);
+}
+html, body { background-color: var(--maison-ivory); color: var(--maison-ink); }
+body { font-family: var(--sans); font-weight: 400; letter-spacing: 0.005em; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.005em; color: var(--maison-ink); }
+
+.muse-site-header {
+  background: rgba(251, 246, 241, 0.82) !important;
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid rgba(184, 146, 81, 0.22) !important;
+}
+.muse-site-header .atelier-header { border-bottom: 0 !important; }
+.atelier-brand .tellumia-mark {
+  background: linear-gradient(160deg, #fffaf5, var(--maison-blush)) !important;
+  border: 1px solid rgba(184, 146, 81, 0.55) !important;
+  border-radius: 999px 999px 10px 10px !important;
+  box-shadow: inset 0 0 0 3px #fffaf5, inset 0 0 0 4px rgba(184, 146, 81, 0.28) !important;
+  padding: 2px;
+}
+.tellumia-wordmark {
+  font-family: var(--serif) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  color: var(--maison-ink) !important;
+}
+.tellumia-wordmark span:last-child { color: var(--maison-rose) !important; font-style: italic; }
+
+.muse-site-header .atelier-header nav a.muse-nav-link {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  color: var(--maison-ink) !important;
+}
+.muse-site-header .atelier-header nav a.muse-nav-link[aria-current="page"] .muse-nav-label {
+  color: var(--maison-rose);
+  text-decoration: underline;
+  text-decoration-color: var(--maison-gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+.muse-nav-icon,
+.muse-home-choice__number,
+.muse-romance-choice__icon {
+  display: grid !important;
+  place-items: center !important;
+  color: var(--maison-rose) !important;
+  border: 1px solid rgba(184, 146, 81, 0.6) !important;
+  border-radius: 999px 999px 8px 8px !important;
+  background: linear-gradient(170deg, #fffaf5 10%, var(--maison-blush)) !important;
+  box-shadow: inset 0 0 0 2px #fffaf5, inset 0 0 0 3px rgba(184, 146, 81, 0.22) !important;
+}
+.muse-nav-icon { width: 28px !important; height: 34px !important; }
+.muse-nav-icon svg { width: 16px !important; height: 16px !important; }
+.muse-nav-icon--my-story, .muse-home-choice:not(.muse-home-choice--myself):not(.muse-home-choice--shared) .muse-home-choice__number {
+  background: linear-gradient(170deg, #fffaf3 10%, #f3e7d3) !important;
+}
+.muse-nav-icon--shared, .muse-home-choice--shared .muse-home-choice__number {
+  background: linear-gradient(170deg, #fff8f6 10%, #f1d9d8) !important;
+}
+:is(.muse-nav-icon, .muse-home-choice__number, .muse-romance-choice__icon, .muse-nav-account) svg {
+  stroke: currentColor !important;
+  stroke-width: 1.15 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  fill: none !important;
+}
+.muse-nav-link:hover .muse-nav-icon { border-color: var(--maison-rose) !important; }
+
+.muse-nav-begin, main.atelier-page .atelier-button, .muse-home-sample a {
+  background: var(--maison-rose) !important;
+  border: 1px solid var(--maison-rose) !important;
+  color: #fffaf5 !important;
+  font-family: var(--sans) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em !important;
+  box-shadow: 0 10px 24px -12px rgba(154, 85, 96, 0.55) !important;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.muse-nav-begin:hover, main.atelier-page .atelier-button:hover, .muse-home-sample a:hover {
+  background: #84464f !important;
+  transform: translateY(-1px);
+}
+.muse-nav-account {
+  color: var(--maison-rose) !important;
+  background: linear-gradient(170deg, #fffaf5, var(--maison-blush)) !important;
+  border: 1px solid rgba(184, 146, 81, 0.55) !important;
+}
+main.atelier-page:not(.atelier-home) a[style*="background"] {
+  border-color: var(--maison-rose) !important;
+  background: var(--maison-rose) !important;
+}
+
+.muse-world::after {
+  background-image:
+    radial-gradient(ellipse at 78% 18%, rgba(247, 222, 214, 0.45), transparent 50%),
+    linear-gradient(180deg, rgba(251, 243, 239, 0.62) 0%, rgba(251, 246, 241, 0.34) 45%, rgba(248, 234, 230, 0.6) 100%),
+    url('/illustrations/v0-renaissance-landscape.webp');
+}
+.muse-home-hero__copy {
+  background: rgba(255, 251, 247, 0.86);
+  border: 1px solid rgba(184, 146, 81, 0.5);
+  border-radius: 999px 999px 28px 28px / 120px 120px 28px 28px;
+  box-shadow: 0 30px 70px -38px rgba(122, 70, 80, 0.5), inset 0 1px #fff;
+}
+.muse-home-hero__copy::before {
+  border-color: rgba(184, 146, 81, 0.3);
+  border-radius: 999px 999px 22px 22px / 112px 112px 22px 22px;
+}
+.muse-home-hero h1 { max-width: 16ch !important; }
+.muse-home-hero h1 {
+  font-family: var(--serif) !important;
+  font-weight: 400 !important;
+  font-style: italic;
+  letter-spacing: -0.012em !important;
+  line-height: 1 !important;
+  color: var(--maison-ink) !important;
+}
+.muse-home-kicker {
+  font-family: var(--sans) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.3em !important;
+  font-size: 0.7rem !important;
+  color: var(--maison-rose) !important;
+}
+.muse-home-kicker::before { background: var(--maison-gold) !important; }
+.muse-home-intro {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 1.08rem !important;
+  line-height: 1.7 !important;
+  color: var(--maison-muted) !important;
+  max-width: 34rem;
+}
+
+.muse-home-choice, .muse-home-choice--shared {
+  background: rgba(255, 251, 247, 0.86) !important;
+  border: 1px solid rgba(184, 146, 81, 0.35) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 18px 40px -30px rgba(122, 70, 80, 0.4) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.muse-home-choice::before, .muse-home-choice::after { border-radius: 16px !important; border-color: rgba(184, 146, 81, 0.2) !important; }
+.muse-home-choice:hover, .muse-home-choice:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--maison-gold) !important;
+  box-shadow: 0 26px 50px -30px rgba(122, 70, 80, 0.5) !important;
+}
+.muse-home-choice__number { width: 44px !important; height: 54px !important; }
+.muse-home-choice__number svg { width: 22px !important; height: 22px !important; }
+.muse-home-choice h2 { font-size: 1.75rem !important; font-weight: 500 !important; letter-spacing: 0 !important; }
+.muse-home-choice .atelier-eyebrow { color: var(--maison-rose) !important; letter-spacing: 0.22em !important; font-weight: 500 !important; }
+.muse-home-choice__description { font-weight: 300; color: var(--maison-muted) !important; }
+.muse-home-arrow { color: var(--maison-gold) !important; }
+
+main.atelier-page .atelier-title { border-bottom-color: rgba(184, 146, 81, 0.45); }
+main.atelier-page :is(.atelier-card, .muse-collection-card, .story-reel-panel, .share-studio) {
+  border-color: rgba(184, 146, 81, 0.35);
+  border-radius: 22px;
+  background: linear-gradient(160deg, #fffbf7, #f8eeea);
+  box-shadow: 0 18px 44px -32px rgba(122, 70, 80, 0.4), inset 0 1px #fff;
+}
+main.atelier-page :is(input, select, textarea):focus-visible { outline-color: var(--maison-rose); border-color: var(--maison-rose); }
+.atelier-footer {
+  background: linear-gradient(180deg, #f8eee9, #f3e4df) !important;
+  border-top: 1px solid rgba(184, 146, 81, 0.3) !important;
+  color: var(--maison-muted) !important;
+}
+.atelier-footer a { color: var(--maison-ink); text-decoration-color: rgba(184, 146, 81, 0.6); text-underline-offset: 4px; }
+.atelier-footer a:hover { color: var(--maison-rose); }
+
+@media (prefers-reduced-motion: reduce) {
+  .muse-home-choice, .muse-nav-begin, .muse-home-sample a { transition: none; }
+  .muse-home-choice:hover, .muse-nav-begin:hover, .muse-home-sample a:hover { transform: none; }
+}
