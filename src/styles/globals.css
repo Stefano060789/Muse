@@ -1339,7 +1339,7 @@ main.atelier-page :is(input, select, textarea):focus-visible { outline-color: va
   .muse-home-choice:hover, .muse-nav-begin:hover, .muse-home-sample a:hover { transform: none; }
 }
 
-/* Lumière layer: torch & book motion */
+/* Lumière layer: candle & book motion */
 @keyframes lum-flicker {
   0%, 100% { transform: scale(1, 1) skewX(0deg); }
   20% { transform: scale(0.97, 1.04) skewX(-1.5deg); }
@@ -1396,6 +1396,9 @@ main.atelier-page :is(input, select, textarea):focus-visible { outline-color: va
 .tellumia-emblem .em-flame__mid { transform-box: fill-box; transform-origin: 50% 100%; animation: lum-flicker 1.7s ease-in-out infinite reverse; }
 .tellumia-emblem .em-flame__core { transform-box: fill-box; transform-origin: 50% 100%; animation: lum-flicker 1.2s ease-in-out infinite; }
 .tellumia-emblem .em-ember { opacity: 0; animation: lum-ember 3.4s var(--delay, 0s) ease-out infinite; }
+.tellumia-emblem .em-drip { transform-box: fill-box; transform-origin: 50% 0; animation: lum-drip 9s 2s ease-in-out infinite; }
+.tellumia-emblem .em-drip--late { animation-delay: 5.5s; }
+@keyframes lum-drip { 0%, 100% { transform: scaleY(0.75); } 50% { transform: scaleY(1.15); } }
 .tellumia-emblem .em-spark { transform-box: fill-box; transform-origin: center; animation: lum-twinkle 3.2s ease-in-out infinite; }
 .tellumia-emblem .em-spark--late { animation-delay: 1.6s; }
 .tellumia-emblem .em-turning-page {
